@@ -61,7 +61,7 @@ Create a new Web Service from this GitHub repo with these settings:
 | Start Command | `npm start` |
 | Health Check Path | `/health` |
 | Auto-Deploy | **Off** (GitHub Actions deploys after the tests pass) |
-| Instance type | A paid, always-on instance. The reminder scheduler runs inside the server process, and free instances spin down when idle. |
+| Instance type | Free. Free instances spin down after about 15 minutes without traffic, and the first request after that takes up to a minute while the server wakes up. The reminder scheduler runs inside the server process, so reminders that come due while the instance is asleep can be missed. Move to a paid, always-on instance if reminders must be reliable. |
 
 Environment variables (Render > Environment). Render injects `PORT` itself, so
 do not set it.
