@@ -53,6 +53,19 @@ Object.entries(raw.requirements || {}).forEach(([passport, destinations]) => {
   });
 });
 
+// The seed data stores processing time as { minDays, maxDays } with the text
+// explanation in processingTimeNotes. The checklist prints it as text, so turn
+// it back into a short readable string here.
+function formatProcessingTime(p) {
+  const pt = p.processingTime;
+  if (typeof pt === 'string') return pt;
+  const min = pt && typeof pt.minDays === 'number' ? pt.minDays : null;
+  const max = pt && typeof pt.maxDays === 'number' ? pt.maxDays : null;
+  if (min != null && max != null) return min === max ? `About ${max} days` : `${min} to ${max} days`;
+  if (max != null) return `Up to ${max} days`;
+  return p.processingTimeNotes || '';
+}
+
 const programs = {};
 let lastVerified = '';
 Object.entries(raw.countryVisaPrograms || {}).forEach(([dest, byKey]) => {
@@ -68,7 +81,7 @@ Object.entries(raw.countryVisaPrograms || {}).forEach(([dest, byKey]) => {
       eligibilityCriteria: p.eligibilityCriteria || [],
       requiredDocuments: p.requiredDocuments || [],
       fees: p.fees || '',
-      processingTime: p.processingTime || '',
+      processingTime: formatProcessingTime(p),
       validityDuration: p.validityDuration || '',
       sourceUrl: p.sourceUrl || '',
       lastVerified: p.lastVerified || '',
