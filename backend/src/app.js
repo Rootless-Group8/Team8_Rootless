@@ -8,10 +8,11 @@ const reminderRoutes = require('./routes/reminderRoutes');
 const checklistRoutes = require('./routes/checklistRoutes');
 const deadlineRoutes = require('./deadlineRoutes');
 const eligibilityRoutes = require('./eligibilityRoutes');
-const rankingRoutes = require('./rankingRoutes');
 const costOfLivingRoutes = require('./routes/costOfLivingRoutes');
 const lifeEventRoutes = require('./routes/lifeEventRoutes');
 const lifeEventImpactRoutes = require('./routes/lifeEventImpactRoutes');
+const rankingRoutes = require('./rankingRoutes');
+const communityTipRoutes = require('./routes/communityTipRoutes');
 
 function createApp({ db } = {}) {
   const app = express();
@@ -31,6 +32,7 @@ function createApp({ db } = {}) {
   // default processing time.
   app.use('/api/life-events/impacts', lifeEventImpactRoutes(db));
   app.use('/api/life-events', lifeEventRoutes);
+  app.use('/api/community-tips', communityTipRoutes);
   if (db) app.use('/api/deadlines', deadlineRoutes(db));
 
   if (db) {
