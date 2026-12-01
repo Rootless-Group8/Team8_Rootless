@@ -31,7 +31,7 @@
 const axios = require("axios");
 const cheerio = require("cheerio");
 const { SourceAdapter } = require("./base");
-const { createVisaRequirement, RecordStatus } = require("../models");
+const { createVisaRequirement, RecordStatus, RequirementType } = require("../models");
 
 const BASE_URL = "https://www.gov.uk/check-uk-visa/y";
 const MAX_STEPS = 6; // safety cap so a wording change can't loop forever
@@ -148,8 +148,23 @@ function parseResultPage($, url) {
     ? true
     : null;
 
+  // gov.uk answers "You'll need an electronic travel authorisation (ETA)"
+  // for ETA nationalities, which the visaRequired check above counts as
+  // "needs something". Keep the ETA apart so the app doesn't show those
+  // travellers "Visa Required".
+  const mentionsEta = /electronic travel authorisation|\bETA\b/i.test(resultHeading);
+  const requirementType =
+    visaRequired === false
+      ? RequirementType.VISA_FREE
+      : mentionsEta
+      ? RequirementType.ETA
+      : visaRequired === true
+      ? RequirementType.VISA_REQUIRED
+      : null;
+
   return {
     visaRequired,
+    requirementType,
     documents,
     resultHeading,
     sourceUrl: url,
@@ -200,6 +215,7 @@ const govUkAdapter = new (class extends SourceAdapter {
           originCountry,
           destinationCountry,
           visaRequired: result.visaRequired,
+          requirementType: result.requirementType,
           documentsRequired: result.documents,
           sourceUrl: result.sourceUrl,
           sourceName: this.name,
@@ -239,3 +255,5 @@ const govUkAdapter = new (class extends SourceAdapter {
 })();
 
 module.exports = govUkAdapter;
+// Exposed for tests.
+module.exports.parseResultPage = parseResultPage;

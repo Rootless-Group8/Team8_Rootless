@@ -28,7 +28,7 @@
  */
 
 const { SourceAdapter } = require("./base");
-const { createVisaRequirement, RecordStatus } = require("../models");
+const { createVisaRequirement, RecordStatus, RequirementType } = require("../models");
 const { fetchRenderedHtml } = require("./browserFetch");
 
 const PAGE_URL = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32018R1806";
@@ -155,6 +155,7 @@ const schengenAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.VISA_FREE,
         documentsRequired: ["valid passport (with at least 3 months validity beyond planned departure)"],
         maxStayDuration: "90 days in any 180-day period",
         sourceUrl: PAGE_URL,
@@ -174,6 +175,7 @@ const schengenAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.VISA_FREE,
         documentsRequired: ["valid national ID card or passport"],
         maxStayDuration: "unlimited (EU freedom of movement)",
         sourceUrl: PAGE_URL,
@@ -210,6 +212,7 @@ const schengenAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.VISA_FREE,
         documentsRequired: ["valid passport (with at least 3 months validity beyond planned departure)"],
         maxStayDuration: "90 days in any 180-day period",
         sourceUrl: PAGE_URL,
@@ -224,6 +227,7 @@ const schengenAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: true,
+        requirementType: RequirementType.VISA_REQUIRED,
         documentsRequired: ["Schengen (Type C) short-stay visa", "valid passport", "proof of accommodation and funds", "travel/health insurance"],
         maxStayDuration: "90 days in any 180-day period (with a visa)",
         sourceUrl: PAGE_URL,

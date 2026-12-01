@@ -28,7 +28,18 @@ const admin = require("firebase-admin");
 const { logger } = require("./logger");
 
 let firestoreDb = null;
+let adminApp = null;
 let initAttempted = false;
+
+/**
+ * Initializes Firebase Admin once and returns the app, or null when
+ * FIREBASE_SERVICE_ACCOUNT is missing or invalid. FIREBASE_DATABASE_URL is
+ * optional here; appPublisher.js needs it for the Realtime Database.
+ */
+function getAdminApp() {
+  getFirestore();
+  return adminApp;
+}
 
 function getFirestore() {
   if (initAttempted) return firestoreDb;
@@ -44,9 +55,11 @@ function getFirestore() {
 
   try {
     const serviceAccount = JSON.parse(serviceAccountJson);
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-    });
+    const options = { credential: admin.credential.cert(serviceAccount) };
+    if (process.env.FIREBASE_DATABASE_URL) {
+      options.databaseURL = process.env.FIREBASE_DATABASE_URL;
+    }
+    adminApp = admin.initializeApp(options);
     firestoreDb = admin.firestore();
     return firestoreDb;
   } catch (err) {
@@ -81,4 +94,4 @@ async function writeToFirestore(rows) {
   return { written: rows.length, skipped: false };
 }
 
-module.exports = { writeToFirestore };
+module.exports = { writeToFirestore, getFirestore, getAdminApp };

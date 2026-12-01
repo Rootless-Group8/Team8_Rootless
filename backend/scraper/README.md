@@ -23,10 +23,43 @@ sources/govUk.js  - example adapter (UK gov.uk visa checker)
 sources/index.js  - registry mapping destination country -> adapter
 scraper.js        - orchestrator: loops pairs, calls adapters, catches
                     errors per-pair, writes results
+appPublisher.js   - publishes OK results to the app's Realtime Database and
+                    logs changed answers to policyChanges for review
+firestoreWriter.js - Firestore write + shared Firebase Admin setup
+tests/            - `npm test` (Node's built-in test runner)
 run.js            - CLI entry point (manual or scheduled runs)
 output/           - JSON output per run (stand-in for DB writes)
 logs/             - scraper.log
 ```
+
+## Where results go
+
+Each run writes to three places:
+
+1. `output/visa_data_<time>.json`, a local copy (uploaded as an artifact in
+   GitHub Actions).
+2. Firestore `visaRequirements/{origin}_{destination}`, the raw scraper
+   records.
+3. **The app's data:** Realtime Database
+   `requirements/{passport}/{destination}`, which the Visa Explorer and Visa
+   Comparison pages read. Only `ok` results with a known category are
+   published; `missing`, `unclear` and `error` results leave the app's current
+   answer alone. Published fields are `requirementType`, `maxStayDays`,
+   `sourceUrl` and `lastVerifiedAt`; anything else already there, such as
+   hand-written `notes`, is kept.
+
+When a published answer is new, or its category or stay length differs from
+what the app had, the old and new answer are saved to Firestore
+`policyChanges` with `status: "pending_review"` before the app is updated.
+Check that collection after a run that logs a `Policy changed` or
+`Policy added` warning, and set `status` to `reviewed` once confirmed.
+
+Publishing needs `FIREBASE_SERVICE_ACCOUNT` and `FIREBASE_DATABASE_URL` (both
+GitHub Actions secrets). Without the database URL the scraper still runs and
+writes 1 and 2.
+
+Every adapter must set `requirementType` (see `RequirementType` in
+`models.js`) on its `ok` results, or the result is not published.
 
 ## What's real vs. stubbed right now
 

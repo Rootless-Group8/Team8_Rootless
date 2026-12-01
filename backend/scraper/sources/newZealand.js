@@ -21,7 +21,7 @@
 const axios = require("axios");
 const cheerio = require("cheerio");
 const { SourceAdapter } = require("./base");
-const { createVisaRequirement, RecordStatus } = require("../models");
+const { createVisaRequirement, RecordStatus, RequirementType } = require("../models");
 
 const PAGE_URL =
   "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/";
@@ -102,6 +102,7 @@ const newZealandAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.SPECIAL_PRIVILEGE,
         documentsRequired: ["valid Australian passport", "New Zealand Traveller Declaration (NZTD, separate from NZeTA)"],
         sourceUrl: PAGE_URL,
         sourceName: this.name,
@@ -136,6 +137,7 @@ const newZealandAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.ETA,
         documentsRequired: ["New Zealand Electronic Travel Authority (NZeTA)", "valid passport", "onward travel ticket"],
         maxStayDuration: originCountry === "GB" ? "6 months" : "3 months",
         sourceUrl: PAGE_URL,
