@@ -34,6 +34,13 @@ jobs:
     defaults:
       run:
         working-directory: backend/scraper
+    env:
+      # Pairs match what the app shows: the passports in
+      # frontend/src/lib/visaScope.js (SUPPORTED_PASSPORTS: US, CA) to each
+      # of the 10 supported destinations (AU, CA, DE, ES, GB, JP, MX, NL,
+      # NZ, PT). Canada -> Canada is skipped. Update this list if either
+      # side of visaScope.js changes. Used by both the scrape and the check.
+      SCRAPE_PAIRS: US:AU,US:CA,US:DE,US:ES,US:GB,US:JP,US:MX,US:NL,US:NZ,US:PT,CA:AU,CA:DE,CA:ES,CA:GB,CA:JP,CA:MX,CA:NL,CA:NZ,CA:PT
 
     steps:
       - name: Check out the repo
@@ -61,11 +68,6 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # Pairs match what the app shows: the passports in
-      # frontend/src/lib/visaScope.js (SUPPORTED_PASSPORTS: US, CA) to each
-      # of the 10 supported destinations (AU, CA, DE, ES, GB, JP, MX, NL,
-      # NZ, PT). Canada -> Canada is skipped. Update this list if either
-      # side of visaScope.js changes.
       - name: Run the scraper (US and Canadian passports, 10 destinations)
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -74,7 +76,8 @@ jobs:
           # works but the app keeps its old data. See appPublisher.js.
           FIREBASE_DATABASE_URL: ${{ secrets.FIREBASE_DATABASE_URL }}
         run: |
-          node run.js --pairs US:AU,US:CA,US:DE,US:ES,US:GB,US:JP,US:MX,US:NL,US:NZ,US:PT,CA:AU,CA:DE,CA:ES,CA:GB,CA:JP,CA:MX,CA:NL,CA:NZ,CA:PT
+          node run.js --pairs "$SCRAPE_PAIRS"
+
       - name: Upload scrape output as a downloadable artifact
         # Backup copy of results, viewable/downloadable from the
         # Actions run page even if Firestore isn't set up yet.
@@ -83,3 +86,14 @@ jobs:
           name: visa-scrape-results
           path: backend/scraper/output/*.json
           retention-days: 30
+
+      # Reads every pair back from the database the app uses
+      # (requirements/{passport}/{destination}) and fails the run if any
+      # wasn't updated, so a stale app shows up as a red run and an email
+      # instead of going unnoticed. Read-only. See verifyAppData.js.
+      - name: Check the app's visa data was updated
+        if: always()
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_DATABASE_URL: ${{ secrets.FIREBASE_DATABASE_URL }}
+        run: node verifyAppData.js --pairs "$SCRAPE_PAIRS"
