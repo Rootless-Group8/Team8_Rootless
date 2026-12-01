@@ -53,3 +53,31 @@
   font-size: var(--ui-font-size-sm);
   color: var(--ui-color-text-muted);
 }
+.document-list-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-1);
+  min-width: 0;
+}
+
+.document-list-item__name {
+  overflow-wrap: anywhere;
+}
+
+.document-list-item__meta {
+  font-size: var(--ui-font-size-sm);
+  color: var(--ui-color-text-muted);
+}
+
+.document-list-item__actions {
+  display: flex;
+  gap: var(--ui-space-2);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .document-list-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
