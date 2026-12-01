@@ -4,6 +4,7 @@ import { rtdb } from "../firebase/config";
 import Select from "../components/Select";
 import Button from "../components/Button";
 import SourceCitation from "../components/SourceCitation";
+import { SUPPORTED_PASSPORTS, toCountryOptions } from "./visa-explorer/visaExplorerData";
 
 // NOTE on scope: the sprint story describes this as comparing "2-3 visa
 // types side by side" fed by a multi-select on the Visa Explorer results
@@ -50,9 +51,9 @@ export default function VisaComparisonPage() {
     loadReferenceData();
   }, []);
 
-  const countryOptions = Object.entries(countries)
-    .map(([code, data]) => ({ value: code, label: data.name }))
-    .sort((a, b) => a.label.localeCompare(b.label));
+  const countryOptions = toCountryOptions(countries);
+  // Tourist data is only seeded for US and Canadian passports.
+  const passportOptions = toCountryOptions(countries, SUPPORTED_PASSPORTS);
 
   async function fetchSlot(index, passportCode, destinationCode) {
     setSlots((prev) => {
@@ -192,10 +193,10 @@ export default function VisaComparisonPage() {
       <form onSubmit={handleCompareSubmit} className="visa-comparison-form">
         <Select
           label="Passport country"
-          placeholder="Select a country"
+          placeholder="Select your passport"
           value={nationality}
           onChange={handleNationalityChange}
-          options={countryOptions}
+          options={passportOptions}
         />
 
         <div className="comparison-slot-pickers">
@@ -262,8 +263,7 @@ export default function VisaComparisonPage() {
 
                   {slot.status === "not_found" && (
                     <p className="placeholder-note">
-                      No requirement data seeded yet for this pair. Phase 1 only covers a small
-                      set of passport countries so far.
+                      We don't have entry rules for this destination yet.
                     </p>
                   )}
 

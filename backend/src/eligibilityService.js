@@ -39,6 +39,7 @@ async function getEligibleVisas(db, passport, destination, purpose) {
     fees: v.fees,
     validityDuration: v.validityDuration,
     sourceUrl: v.sourceUrl,
+    lastVerified: v.lastVerified || null,
     eligibilityCriteria: v.eligibilityCriteria || [],
   }));
 

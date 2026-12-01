@@ -1,0 +1,129 @@
+/* ============ Visa Explorer: Tourist | Student toggle ============ */
+
+.visa-explorer-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-1);
+  margin: var(--ui-space-3) 0 var(--ui-space-4);
+  background: var(--ui-color-bg-surface);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-pill);
+}
+
+.visa-explorer-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-color-text-muted);
+  font: inherit;
+  font-weight: var(--ui-font-weight-medium);
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border-radius: var(--ui-radius-pill);
+  cursor: pointer;
+}
+
+.visa-explorer-tab:hover {
+  color: var(--ui-color-text);
+  background: var(--ui-color-secondary-hover-bg);
+}
+
+.visa-explorer-tab.is-active {
+  background: var(--ui-color-primary);
+  color: var(--ui-color-primary-text-on);
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.visa-explorer-tab:focus-visible {
+  outline: 2px solid var(--ui-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* ============ Student visa results ============ */
+
+.student-visa-heading {
+  margin-bottom: var(--ui-space-3);
+}
+
+.student-program-card + .student-program-card {
+  margin-top: var(--ui-space-3);
+}
+
+.student-program-card h3 {
+  margin: 0 0 var(--ui-space-3);
+}
+
+.student-program-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--ui-space-2) var(--ui-space-3);
+  margin: 0 0 var(--ui-space-3);
+}
+
+.student-program-facts dt {
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.student-program-facts dd {
+  margin: 0;
+}
+
+.student-program-criteria {
+  margin-bottom: var(--ui-space-3);
+}
+
+.student-program-criteria summary {
+  cursor: pointer;
+  font-weight: var(--ui-font-weight-medium);
+}
+
+.student-program-criteria ul {
+  margin: var(--ui-space-2) 0 0;
+  padding-left: var(--ui-space-5);
+}
+
+.apply-by {
+  border-radius: var(--ui-radius-sm);
+  padding: var(--ui-space-3);
+  margin-bottom: var(--ui-space-3);
+  background: var(--ui-color-success-bg);
+}
+
+.apply-by p {
+  margin: 0;
+}
+
+.apply-by-countdown {
+  color: var(--ui-color-success);
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.apply-by-note {
+  margin-top: var(--ui-space-1);
+  color: var(--ui-color-text-muted);
+  font-size: var(--ui-font-size-sm);
+}
+
+.apply-by--passed {
+  background: var(--ui-color-error-bg);
+}
+
+.apply-by--passed .apply-by-countdown {
+  color: var(--ui-color-error);
+}
+
+.apply-by--unknown {
+  background: var(--ui-color-disabled-bg);
+  color: var(--ui-color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .student-program-facts {
+    grid-template-columns: 1fr;
+    gap: var(--ui-space-1);
+  }
+
+  .student-program-facts dd {
+    margin-bottom: var(--ui-space-2);
+  }
+}
