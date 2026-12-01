@@ -2,6 +2,9 @@ const { getEligibleVisas } = require('./eligibilityService');
 
 const data = {
   countries: { IN: { name: 'India' }, US: { name: 'United States' } },
+  requirements: {
+    US: { CA: { requirementType: 'eta', maxStayDays: 180, maxStayRaw: '6 months', notes: 'eTA required by air.' } },
+  },
   countryVisaPrograms: {
     CA: {
       study_permit: {
@@ -66,6 +69,23 @@ describe('getEligibleVisas', () => {
     expect(res.visas.map((v) => v.id).sort()).toEqual(['study_permit', 'visitor_visa']);
     expect(res.visas[0]).toHaveProperty('sourceUrl');
     expect(res.visas[0]).toHaveProperty('eligibilityCriteria');
+  });
+
+  test('includes the tourist entry rule from requirements/', async () => {
+    const res = await getEligibleVisas(db, 'US', 'CA');
+    expect(res.entryRule).toEqual({
+      requirementType: 'eta',
+      maxStayDays: 180,
+      maxStayRaw: '6 months',
+      notes: 'eTA required by air.',
+      sourceUrl: null,
+      lastVerifiedAt: null,
+    });
+  });
+
+  test('entry rule is null when the pair has no requirement data', async () => {
+    const res = await getEligibleVisas(db, 'IN', 'CA');
+    expect(res.entryRule).toBeNull();
   });
 
   test('CA: study purpose returns only the study permit', async () => {
