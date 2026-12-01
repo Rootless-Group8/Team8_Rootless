@@ -28,7 +28,10 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-.relocation-guides-tab--active {
+/* :hover outranks a single class, so the active rule repeats it to keep the
+   selected tab gold (and its dark label readable) under the mouse. */
+.relocation-guides-tab--active,
+.relocation-guides-tab--active:hover {
   background: var(--ui-color-primary);
   color: var(--ui-color-primary-text-on, #241a05);
   border-color: var(--ui-color-primary);

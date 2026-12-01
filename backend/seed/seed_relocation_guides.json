@@ -1,0 +1,506 @@
+{
+  "_meta": {
+    "researchedFrom": "Multiple current newcomer-guide sources per section, cited individually below. No government-equivalent single source exists for these four topics combined, so each section cites its own best source rather than one umbrella citation.",
+    "lastVerified": "2026-12-01",
+    "note": "CA was researched 2026-10-19; the other 9 countries on 2026-12-01. Each section carries its own lastVerifiedAt."
+  },
+  "AU": {
+    "housing": {
+      "summary": "Expect to pay a bond plus four weeks' rent in advance when you sign a lease, and make sure the bond is lodged with your state or territory's rental authority rather than kept by the landlord.",
+      "tips": [
+        "The only up-front payments you should make are the bond and four weeks' rent in advance after signing the lease; never pay a \"background check\" or \"inspection fee\" before moving in.",
+        "A private landlord must lodge your bond with the state or territory bond authority within 10 days of you moving in and give you a receipt; don't pay a bond directly to a housemate, and make sure your name is on the lease.",
+        "Check the condition report the landlord gives you, note any damage, and sign and return it (usually within five business days); take date-stamped photos to protect your bond.",
+        "Visit the property in person and confirm the landlord's identity and right to rent it before paying any money.",
+        "Routine inspections happen every 3-6 months with at least seven days' notice; for disputes contact your state's tenancy body (e.g. NSW Fair Trading, Consumer Affairs Victoria, Tenants Queensland)."
+      ],
+      "sourceUrl": "https://www.studyaustralia.gov.au/en/tools-and-resources/tips-and-advice-for-students/accommodation-know-your-rights",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "If you hold an Australian Student visa you must keep Overseas Student Health Cover (OSHC) for your whole visa, because US and Canadian students can't use Medicare.",
+      "tips": [
+        "Keeping OSHC for the full length of your visa is a visa condition; buy it through your university, directly from an insurer, or via a migration agent.",
+        "Only a few registered insurers sell OSHC: ahm OSHC, Allianz Care Australia, Bupa, CBHS International Health, Medibank and nib OSHC.",
+        "The US and Canada have no reciprocal health care agreement with Australia covering students, so OSHC (or travel insurance for visitors) is your main cover.",
+        "OSHC covers hospital and medical treatment and ambulance, but prescription medicines are limited (up to AUD $50 per item, $500 a year for a single policy); dental, optical and physio need separate extras cover.",
+        "If a doctor charges more than the OSHC benefit you pay the \"gap\", so use your insurer's direct-billing or no-gap clinics and carry your membership card or app."
+      ],
+      "sourceUrl": "https://privatehealth.gov.au/health_insurance/overseas/overseas_student_health_cover.htm",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "Open an Australian bank account soon after you arrive by visiting a branch with your passport, enrolment confirmation and proof of address, then give the bank your Tax File Number.",
+      "tips": [
+        "Tell branch staff you're an international student and bring your passport, electronic Confirmation of Enrolment (eCoE), and proof of your Australian address such as a lease or phone bill.",
+        "Apply for a Tax File Number (TFN) on the Australian Taxation Office website and give it to your bank; you can open an account without one, but you'll be taxed at a higher rate on interest.",
+        "Some banks let you apply before you arrive, but you will usually still need to verify your identity in person at a branch once you land.",
+        "Bring some Australian cash for your first days and ask your home bank about overseas ATM fees.",
+        "Before leaving Australia, keep the account open until your final pay, bond refund, super and tax refund have come through."
+      ],
+      "sourceUrl": "https://www.studyaustralia.gov.au/en/plan-your-move/your-first-week-in-australia",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "Each Australian state runs its own transit network, and in Sydney you can simply tap on and off with an Opal card or a contactless bank card or phone.",
+      "tips": [
+        "In Sydney's Opal network (which also covers the Blue Mountains, Central Coast, Hunter and Illawarra), pay with an Opal card, a contactless credit/debit card, or Apple Pay, Google Pay or Samsung Pay, and always tap on and off.",
+        "Adult Opal fares are capped at AUD $19.30 a day Monday to Thursday, $9.65 on Fridays, weekends and public holidays, and $50 a week.",
+        "Off-peak travel is 30% cheaper, and the Sydney Airport station access fee is charged on top of the fare caps.",
+        "Most international students can't get NSW concession fares; they're limited to students on specific Australian Government scholarships (e.g. Australia Awards), so plan on an Adult Opal card.",
+        "Student discounts and ticketing differ by state, so check your state's transit website and ask your education provider what you qualify for."
+      ],
+      "sourceUrl": "https://transportnsw.info/tickets-fares/fares",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "CA": {
+    "housing": {
+      "summary": "Securing a rental without Canadian credit history is common for newcomers and very possible with the right documents.",
+      "tips": [
+        "Bring a valid passport plus your immigration document (work permit, study permit, or PR confirmation/COPR) — landlords want proof of legal status to rent to you.",
+        "Compensate for having no Canadian credit history with an employment letter showing income at least 2.5-3x the monthly rent, or 3-6 months of bank statements showing steady funds.",
+        "Offering extra months of rent upfront (where provincial law allows) or a Canadian co-signer/guarantor can replace a credit check entirely.",
+        "Budget total housing costs at or below roughly 35% of gross income, per Financial Consumer Agency of Canada guidance.",
+        "\"Key money\" or unofficial \"furniture fees\" charged outside a licensed agent are illegal in every province — report these to your provincial rental tribunal."
+      ],
+      "sourceUrl": "https://unifysocial.ca/blog/how-to-rent-your-first-apartment-in-canada-as-a-newcomer-with-no-credit-history",
+      "lastVerifiedAt": 1792368000000
+    },
+    "healthcare": {
+      "summary": "Public healthcare is run separately by each province, and most (though not all) require a waiting period before coverage starts.",
+      "tips": [
+        "Ontario eliminated its waiting period in 2020 — OHIP coverage is immediate once your application is approved.",
+        "Most other provinces, including British Columbia, still require up to a 3-month wait after you establish residency before provincial coverage begins.",
+        "Apply for your provincial health card the week you arrive — the wait period is calculated from your residency start date, not your application date.",
+        "Buy private travel/newcomer health insurance to cover the gap in provinces with a waiting period; refugees and protected persons are covered immediately nationwide through the federal Interim Federal Health Program.",
+        "Provincial coverage doesn't include dental, vision, or prescription drugs by default — most residents carry separate private or employer coverage for those."
+      ],
+      "sourceUrl": "https://moneyabroadguide.com/health-insurance-newcomers-canada-2026/",
+      "lastVerifiedAt": 1792368000000
+    },
+    "banking": {
+      "summary": "Major Canadian banks have dedicated newcomer programs and will open an account with far less documentation than is typically required back home.",
+      "tips": [
+        "You need one primary ID (passport, PR card, or Canadian driver's licence) and one secondary ID (work/study permit, SIN card, or a card from a financial institution abroad).",
+        "A Social Insurance Number (SIN) is NOT required to open a basic chequing account — you can add it later, and it's only needed for interest-bearing accounts.",
+        "The major banks (RBC, TD, Scotiabank, BMO, CIBC) all offer newcomer packages that waive monthly fees for your first year, typically for anyone within 5 years of landing as a PR or holding a valid work/study permit.",
+        "Newcomer credit cards are available with no Canadian credit history required, usually with an initial limit of $500–$2,000 — the fastest way to start building a Canadian credit file.",
+        "Some banks (RBC, Scotiabank) let you open an account online before you even arrive in Canada."
+      ],
+      "sourceUrl": "https://www.moneymapcanada.com/blog/newcomer-bank-account-canada",
+      "lastVerifiedAt": 1792368000000
+    },
+    "transport": {
+      "summary": "Most Canadian cities run their own public transit system with a monthly pass — costs vary by city, but there's a usable national average.",
+      "tips": [
+        "The national average cost of a monthly public transit pass is about CAD $103, though this varies significantly by city (Toronto and Vancouver run higher, smaller cities lower).",
+        "Most transit systems now use app-based or tap-card ticketing (e.g., Toronto's PRESTO, Vancouver's Compass Card) — set this up in your first week rather than paying per ride.",
+        "A monthly pass is usually cheaper than paying per trip if you'll be commuting regularly — check your city's transit authority website for current exact fares.",
+        "Many employers offer a pre-tax transit benefit or reimbursement — ask HR during onboarding."
+      ],
+      "sourceUrl": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Canada",
+      "lastVerifiedAt": 1792368000000
+    }
+  },
+  "DE": {
+    "housing": {
+      "summary": "Rent is usually your biggest cost in Germany, so learn the difference between cold and warm rent and apply early for a student residence or shared flat (WG).",
+      "tips": [
+        "Kaltmiete is the base rent; Nebenkosten (water, waste, often heating) are added on top to make the Warmmiete. Check whether electricity and internet are included.",
+        "Expect a deposit (Kaution) of usually three times the base rent, returned when you move out if the flat is in good condition.",
+        "Student residences run by the Studierendenwerk average about €280 per month versus a student average of about €489 for all housing - apply early, demand is high.",
+        "Landlords often ask for a short portfolio: CV, enrolment confirmation, and sometimes a SCHUFA credit report, a parental guarantee or proof of funds such as a scholarship.",
+        "Avoid scams: never pay before signing, be wary of absent landlords, cash key handovers or bank details whose IBAN doesn't start with DE - and register your address within two weeks of moving in."
+      ],
+      "sourceUrl": "https://www.daad.de/en/studying-in-germany/living-in-germany/renting/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "You must prove health insurance to enrol at a German university, and students under 30 are generally covered by compulsory statutory student insurance.",
+      "tips": [
+        "Proof of health insurance is required for university enrolment and your residence permit; long-term care insurance is included automatically in statutory cover.",
+        "Compulsory student insurance is available until the semester you turn 30 and costs 70% of the general contribution rate plus your fund's supplementary contribution.",
+        "You can opt for private insurance only by applying for an exemption within the first 3 months of your studies - it usually lasts your whole course and cannot be revoked.",
+        "Ask your home insurer before leaving whether your policy is recognised in Germany - this depends on your country of origin.",
+        "To keep student insurance status, work no more than 20 hours a week during term (evening, weekend and semester-break work may exceed this)."
+      ],
+      "sourceUrl": "https://gesund.bund.de/en/student-health-insurance",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "Register your address first - you'll need the registration certificate to open a German current account, which is usually free for students.",
+      "tips": [
+        "Register at the residents' registration office (Einwohnermeldeamt/Bürgeramt) within two weeks of moving in; the registration certificate is needed to open a bank account.",
+        "Current accounts (Girokonto) are usually free of charge for students and make paying rent, insurance and the semester contribution much easier.",
+        "Debit cards (EC- or girocards) work in shops and restaurants and for cash withdrawals; cash is still common in Germany, so don't rely only on cards.",
+        "Visa, Mastercard and American Express are accepted, but withdrawing cash with a credit card usually comes with high fees.",
+        "Online banks let you open and run an account entirely online, while commercial and savings banks have branches nationwide."
+      ],
+      "sourceUrl": "https://www.study-in-germany.com/en/plan-your-stay/money-and-costs/money-and-bank-accounts_27017.php",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "The Deutschland-Ticket gives you unlimited local and regional transport across all of Germany for one monthly subscription price.",
+      "tips": [
+        "The Deutschland-Ticket costs €63 per month through December 2026 and €66.80 per month from 1 January 2027.",
+        "It covers regional trains (RB, RE, S-Bahn), buses, trams and subways nationwide, but not long-distance ICE, IC/EC trains.",
+        "It's a monthly subscription: cancel by the 10th of a month to end it at the end of that month.",
+        "Get it as a mobile ticket in the DB Navigator app, which shows the current month's ticket and updates automatically on the 1st.",
+        "Manage or cancel your subscription in DB Navigator or under 'Subscriptions' in your DB customer account."
+      ],
+      "sourceUrl": "https://int.bahn.de/en/offers/regional/deutschland-ticket",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "ES": {
+    "housing": {
+      "summary": "Spanish rental law caps what a landlord can ask up front, so expect one month's rent as the legal deposit (fianza) plus at most two months of extra guarantee on a standard long-term lease.",
+      "tips": [
+        "The fianza for a home rental is one month's rent, and the landlord must lodge it with the regional housing agency (in Madrid, the Agencia de Vivienda Social) rather than keep it.",
+        "Any additional guarantee on top of the fianza is capped at two months' rent for a habitual-residence lease, so be wary of anyone asking for much more up front.",
+        "Agency management and contract fees belong to the landlord and cannot be passed on to you, unless you ask in writing for an optional extra service.",
+        "Insist on a written contract that lists the rent, how it is updated, the deposit and guarantees, and which bills you pay; temporary contracts must also state why they are temporary.",
+        "Photograph and document the flat with the landlord at move-in and move-out; if your deposit isn't returned within one month of handing back the keys, you can claim it plus interest."
+      ],
+      "sourceUrl": "https://www.comunidad.madrid/consumo/informacion-completa-alquiler-vivienda",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "Students need private health insurance from an insurer authorized in Spain, with full public-system-level coverage and no co-payments, for their entire stay.",
+      "tips": [
+        "Your policy must come from an insurer registered with Spain's General Directorate of Insurance and Pension Funds and offer benefits comparable to the Spanish National Health System.",
+        "Plans must have no co-payments or deductibles and a minimum coverage of €30,000; standard travel insurance usually won't qualify.",
+        "Make sure coverage runs for your whole stay, since the student visa is valid from one month before your program starts until up to 15 days after it ends.",
+        "If you're staying more than 6 months, apply for your Foreigner Identity Card (TIE) within one month of entering Spain at the Foreign Nationals' Office or police station in your province.",
+        "Keep your insurance certificate handy: you'll need proof of coverage for the visa, the TIE appointment, and any clinic visit."
+      ],
+      "sourceUrl": "https://exteriores.gob.es/Consulados/nuevayork/en/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "Most newcomers open a non-resident account with their passport first, then switch to a resident account once their NIE is issued.",
+      "tips": [
+        "For a non-resident account, your passport is the main document; banks may also ask for proof of your home-country address.",
+        "A resident account almost always requires a NIE, plus proof of address in Spain and your university acceptance or enrollment letter.",
+        "Expect to finish at least one step in person at a branch for identity checks, even if you start the application online; branches near campus are used to international students.",
+        "Before signing, ask about monthly maintenance fees, card fees, international transfer charges and minimum-balance rules; some banks reduce fees for younger clients.",
+        "Once your NIE arrives, update your bank details to unlock more services, and use your Spanish IBAN for rent and bills."
+      ],
+      "sourceUrl": "https://www.ie.edu/uncover-ie/open-bank-account-student-spain/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "In the Madrid region, anyone aged 15 to 25 can get the Abono Joven, an unlimited monthly pass for the whole region that costs just €10.",
+      "tips": [
+        "The Abono Joven (ages 15 to 25) costs €10 per month and is valid across all fare zones of the Madrid region.",
+        "If you're 26 or older, the discounted monthly pass costs €32.70 for Zone A (central Madrid) and up to €49.20 for the outer zones.",
+        "For occasional trips, a 10-trip ticket for Metro, EMT city buses and Metro Ligero line 1 costs €7.30.",
+        "These discounted prices are in force from 1 January to 31 December 2026, so check for 2027 updates if you arrive in the new year.",
+        "Monthly passes are loaded onto a personal public transport card, so sort out your card soon after arrival."
+      ],
+      "sourceUrl": "https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/29122025-la-comunidad-de-madrid-mantiene-los-precios-del-transporte-publico/?lang=es/",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "GB": {
+    "housing": {
+      "summary": "Renting in England is well regulated: your deposit is capped and must be protected in a government-approved scheme, so know the rules before you hand over money.",
+      "tips": [
+        "A tenancy deposit is capped at 5 weeks' rent (6 weeks if the yearly rent is £50,000 or more), and a holding deposit to reserve a place is capped at 1 week's rent.",
+        "Your landlord or agent must put your deposit in one of the three approved schemes (Deposit Protection Service, MyDeposits or Tenancy Deposit Scheme) within 30 days of receiving it - ask which one.",
+        "Landlords must check your right to rent: you can give them a share code generated online, or show your original immigration documents, and they cannot reject you for choosing documents over a share code.",
+        "Since 1 May 2026 most private tenancies in England are rolling (periodic) tenancies with no fixed end date; an end date written into the agreement does not apply.",
+        "When you move out, the landlord must return your deposit within 10 days of you both agreeing the amount; if you disagree, the money stays protected in the scheme until the dispute is resolved."
+      ],
+      "sourceUrl": "https://www.gov.uk/private-renting/deposits",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "Most visa holders pay the Immigration Health Surcharge with their application, which gives them NHS access from the day their visa starts.",
+      "tips": [
+        "Students, their dependants and Youth Mobility Scheme visa holders pay an Immigration Health Surcharge of £776 per year of the visa (e.g. £1,552 for a 2-year visa), usually as part of the online visa application.",
+        "If UKVI emails you asking for the surcharge, you have 10 working days to pay if you are in the UK (7 if outside) or your visa application is refused.",
+        "The surcharge does not cover everything: you still pay for prescriptions, dental treatment, eye tests and assisted conception.",
+        "Register with a local GP surgery as soon as you have an address - it is free and you do not need ID, proof of address or proof of immigration status (you can register online via nhs.uk).",
+        "If you have a digital immigration status (eVisa), you may be asked to prove it with a share code when you access healthcare."
+      ],
+      "sourceUrl": "https://www.gov.uk/healthcare-immigration-application",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "Most UK high street banks offer fee-free basic accounts or dedicated international student accounts, but they must verify your identity and immigration status first.",
+      "tips": [
+        "Consider opening a UK account before you arrive if your bank allows it - otherwise bring a card that works abroad for the first few weeks.",
+        "Banks are required to check your immigration status and identity, so have your passport and immigration permission ready; they cannot open a current account without it.",
+        "Ask your university for a bank letter confirming your student status - many banks request one, and there is a standard industry template for it.",
+        "A basic bank account is usually fee-free with no overdraft; an international student account is similar but may include a small overdraft. Online-only banks are another option.",
+        "Tell your bank when your address changes and before long trips home (e.g. summer break), so the account is not treated as dormant and closed."
+      ],
+      "sourceUrl": "https://www.ukcisa.org.uk/student-advice/finances/opening-a-bank-account/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "If you're 16-25 or a full-time mature student, a 16-25 Railcard pays for itself quickly by cutting a third off most rail fares across Great Britain.",
+      "tips": [
+        "The 16-25 Railcard costs £35 for 1 year or £80 for 3 years and gives 1/3 off rail fares.",
+        "Students aged 26 or over can still get one if they study full-time on campus in Great Britain (at least 15 hours a week for 20+ weeks a year); distance and part-time courses do not qualify.",
+        "Buy a 1-year card before your 26th birthday (3-year card before your 24th); once you turn 26 you can switch to the 26-30 Railcard.",
+        "A £12 minimum fare applies to discounted journeys between 4:30am and 10:00am on weekdays, except for Advance tickets, weekends, public holidays and July-August travel.",
+        "Railcards are digital: after buying, follow the activation email to add the card to the Railcard app - the first confirmation email can't be used to buy discounted tickets."
+      ],
+      "sourceUrl": "https://www.railcard.co.uk/railcards/16-25-railcard/",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "JP": {
+    "housing": {
+      "summary": "Renting a private apartment in Japan usually means paying several months' costs up front, including a security deposit (shikikin), key money (reikin) and an agent fee, and usually finding a guarantor.",
+      "tips": [
+        "Within 14 days of moving in, take your residence card to your local city or ward office to register your address, and do the same within 14 days whenever you move.",
+        "Budget for shikikin (a deposit of a few months' rent), reikin (non-refundable key money) and the agent's commission, all paid before you move in; university dorms charge none of these.",
+        "Most apartments need a joint guarantor, so ask your school's international student office whether staff can act as one or whether you can use a guarantee company.",
+        "Average student rent was about ¥41,000 a month nationally and ¥57,000 in Tokyo (JASSO 2023); apartments are usually unfurnished, so budget for furniture and appliances.",
+        "Ask your school about the Comprehensive Renters' Insurance for Foreign Students run by JEES, and learn your building's garbage-sorting days."
+      ],
+      "sourceUrl": "https://www.studyinjapan.go.jp/en/life/accomodation/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "If you're staying three months or more you must join National Health Insurance at your municipal office, which then covers 70% of most medical bills.",
+      "tips": [
+        "Foreign residents staying 3 months or more must enrol in National Health Insurance (Kokuho) at the municipal office after registering their address there.",
+        "Show your insurance card at the clinic and you pay 30% of the cost; anything not covered by insurance you pay in full.",
+        "Premiums are based on the previous year's income, so declare your income even if it was zero, since that's how you qualify for a lower premium.",
+        "If monthly medical costs are high you can claim back the amount above your personal limit, and for a hospital stay you can get a certificate so you pay only up to that limit.",
+        "Most schools also enrol students in Gakkensai accident insurance through JEES; ask about it and about private or co-op cover for accidents and liability that NHI doesn't cover."
+      ],
+      "sourceUrl": "https://www.studyinjapan.go.jp/en/life/insurance/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "You need your residence card to open a Japanese bank account, so short-term tourists generally can't, and newcomers are treated as non-residents for their first six months.",
+      "tips": [
+        "Bring your residence card and student ID (and any school certificates the bank asks for), and book an appointment, since branches usually open accounts only on weekdays from 9:00 to 15:00.",
+        "Japan Post Bank (Yucho Ginko) is a common first account and has English guides; MEXT scholarship holders are required to use it.",
+        "For your first six months your account is a \"non-resident\" account and overseas transfers may be restricted; after six months, update your status in person with your residence card, cash card and bankbook, as it doesn't change automatically.",
+        "Bring a credit card from home, because new arrivals often struggle to get approved for a Japanese one.",
+        "Tell your bank when you extend or change your visa, and close your account before leaving, since Japanese accounts can't be closed from abroad."
+      ],
+      "sourceUrl": "https://www.u-tokyo.ac.jp/adm/inbound/en/life-daily-bc.html",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "Get a rechargeable IC card such as Suica or PASMO for trains and buses, and buy a discounted student commuter pass (teikiken) for your route to school.",
+      "tips": [
+        "Suica and PASMO cost a refundable ¥500 deposit, are sold at station ticket offices and machines, and also work in many shops and vending machines.",
+        "The 10 major IC cards, including Suica and PASMO, can be used interchangeably across most of Japan.",
+        "Commuter passes come in 1, 3 or 6-month lengths, and longer passes save more; for the student rate, go to a ticket office with the application form and your student ID, since machines only sell regular passes.",
+        "Enrolled students can often get 20% off JR trips over 101 km with a student discount certificate (gakuwarisho) from their school.",
+        "If you buy a bicycle, registering it is required by law (about ¥500), and riders in Tokyo must have bicycle insurance."
+      ],
+      "sourceUrl": "https://en.juntendo.ac.jp/international-student-life/daily-life/transportation.html",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "MX": {
+    "housing": {
+      "summary": "Start with university-recommended housing or a short-term furnished place, and never send a deposit before you arrive unless you're booking through a platform like Airbnb.",
+      "tips": [
+        "Ask your university's international office first: they can often point you to dorms, sublets or host families.",
+        "Search shared apartments on Comparto Depa, Inmuebles24, Facebook Marketplace and university notice boards; shared rooms in Mexico City average about US$650 per month.",
+        "Don't pay a deposit before arriving and seeing the place in person, unless it's through Airbnb, and always video-chat with potential roommates.",
+        "Choose a neighborhood with easy Metro or bus access, as commutes in big cities can run from 15 minutes to an hour.",
+        "Expect differences from US/Canadian housing: air conditioning, smoke and CO detectors are often missing, and you may need to switch on the water heater yourself."
+      ],
+      "sourceUrl": "https://misti.mit.edu/mit-mexico-preparation-and-training/mit-mexico-logistics/mexico-accommodation",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "Arrive with private health insurance, and if you become a resident with a CURP, ask IMSS whether you qualify for its voluntary family health insurance.",
+      "tips": [
+        "IMSS's Seguro de Salud para la Familia is for people without another social security scheme; it requires a CURP and an IMSS social security number (NSS), so confirm your eligibility with IMSS first.",
+        "The fee is paid annually in advance; for 2026 it is MXN $11,550 for ages 20 to 29 (MXN $9,300 for under 20).",
+        "Pre-existing conditions such as cancer, chronic kidney failure, heart failure or HIV are not covered, and waiting periods apply to some conditions.",
+        "You can enroll online through IMSS digital services or at the IMSS subdelegación for your address; coverage begins on the first day of the following month.",
+        "For questions, call the IMSS contact center at 800 623 2323."
+      ],
+      "sourceUrl": "https://imss.gob.mx/tramites/imss02014",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "Mexican bank accounts for foreigners are meant for people living in Mexico, so you'll typically need your immigration document, a CURP and a local phone number.",
+      "tips": [
+        "BBVA México's account for foreigners (Libretón Básico Cuenta Digital) asks for a valid passport, your migration form (residence card), a CURP and a 10-digit Mexican mobile number.",
+        "Bring proof of address dated within the last 3 months, such as an electricity, water or landline bill.",
+        "You can open it in the BBVA app by choosing foreign nationality, then pick up the physical debit card free at any branch.",
+        "There is no minimum balance, and the monthly fee depends on how many card withdrawals you make (free for 0 to 4).",
+        "Deposits are protected by IPAB up to 400,000 UDIs per person per bank."
+      ],
+      "sourceUrl": "https://www.bbva.mx/personas/productos/cuentas/cuenta-bancaria-extranjeros.html",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "In Mexico City, a rechargeable Tarjeta de Movilidad Integrada (MI) gets you onto the Metro, Metrobús and most other public transport.",
+      "tips": [
+        "The MI card costs MXN $15 plus credit for your first trip, holds up to MXN $500, and is sold at station vending machines that accept cash and bank cards.",
+        "A Metrobús ride costs MXN $6 (Line 4 to the airport costs MXN $30), and a Metro ride costs MXN $5.",
+        "You can also tap a contactless credit or debit card, Apple Pay or Google Wallet at Metrobús turnstiles.",
+        "Transfers between connecting Metrobús lines are free as long as you don't exit through the turnstiles.",
+        "The same MI card works on Cablebús, Tren Ligero, Trolebús, RTP buses and Ecobici, and you can top it up in the App CDMX."
+      ],
+      "sourceUrl": "https://mexicocity.cdmx.gob.mx/e/getting-around/metrobus/",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "NL": {
+    "housing": {
+      "summary": "Student housing is scarce in most Dutch cities, so start your search well before you arrive and stay alert for rental scams.",
+      "tips": [
+        "Dutch students usually live in shared student houses around the city rather than on campus; ask your institution whether it can arrange a room for you.",
+        "Budget around €550 per month for an average room (it varies by city), and check which bills - gas, electricity, internet - are included before accepting.",
+        "Never sign or pay for a room you haven't seen; at minimum do a live video tour, don't pay brokerage fees, and don't pay rent in cash without a receipt.",
+        "Common platforms include DUWO, Kamernet, Pararius, HousingAnywhere and Xior, but none are verified for reliability, so use them critically.",
+        "If you'll stay more than 4 months, register at your municipality within 5 days of arriving - you need an address to get your citizen service number (BSN)."
+      ],
+      "sourceUrl": "https://www.studyinnl.org/plan-your-stay/finding-a-place-to-live",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "Health insurance is mandatory, and as a study-only student you need private or home-country cover - Dutch public insurance becomes compulsory only once you take a job.",
+      "tips": [
+        "If you are in the Netherlands only to study, you are not allowed to take Dutch public (basic) insurance - arrange private international student insurance or confirm your home insurance covers you here.",
+        "Any part-time job makes Dutch public health insurance mandatory; for non-EU paid interns it applies if you earn at least the Dutch minimum wage.",
+        "You must be registered with your municipality before you can take out Dutch basic insurance; once eligible, you can apply for healthcare allowance (zorgtoeslag) through the Belastingdienst.",
+        "If you get a letter from the CAK about your insurance obligation, act within 3 months or face a fine of €529.72 - request a free Wlz assessment from the SVB (takes 6-8 weeks) and send the decision to the CAK.",
+        "When you're ill, see your GP (huisarts) first - they refer you to specialists - and fill prescriptions at a pharmacy (apotheek); call 112 in an emergency."
+      ],
+      "sourceUrl": "https://www.studyinnl.org/practical-matters/insurance/healthcare-insurance",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "A Dutch bank account makes everyday life easier - iDEAL and Tikkie payments, a phone plan and salary - and some banks let you open one before you have a BSN.",
+      "tips": [
+        "ABN AMRO and ING offer English-language service and student packages and don't require a BSN at opening; Rabobank, SNS, ASN and Triodos need a BSN first.",
+        "Bring your passport, proof of address (your rental contract) and proof of enrolment; you will have to give the bank your BSN later once you're registered.",
+        "Online banks such as bunq, N26, Wise and Revolut open faster with fewer documents, but scholarship payments may not be possible to them.",
+        "Opening an account can take days or weeks, so arrive with a backup like a Visa or Mastercard credit card.",
+        "Friends split costs with Tikkie payment requests; if you can't use it yet, pay them back by cash or bank transfer."
+      ],
+      "sourceUrl": "https://www.uu.nl/en/education/welcome-to-utrecht/to-do/dutch-bank-account",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "You can ride most Dutch trains, trams and buses by simply tapping a contactless bank card or phone to check in and out, but discounts require a personal OV-chipkaart.",
+      "tips": [
+        "Always check in and check out by tapping at the terminals; contactless Maestro, V Pay, Mastercard and Visa cards and phones are accepted.",
+        "Get a personal OV-chipkaart (linked to your name and bank account) if you want discounts, a student travel product or OV-fiets bike rental - these don't yet work with contactless payment alone.",
+        "The Student Mobility Card gives 15% off NS trains on weekends and weekday off-peak hours and includes a digital ISIC student ID for 12 months.",
+        "OV-fiets rental bikes are available at about 300 stations and stops nationwide with a personal OV-chipkaart; you pay per day, charged when you return the bike.",
+        "If your foreign card isn't accepted at the gate, buy a paper ticket at a station machine or use the NS app or website."
+      ],
+      "sourceUrl": "https://www.uu.nl/en/education/welcome-to-utrecht/when-you-arrive/getting-to-and-around-utrecht",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "NZ": {
+    "housing": {
+      "summary": "In New Zealand a rental bond can be at most four weeks' rent, and your landlord must lodge it with the government's Tenancy Services within 23 working days.",
+      "tips": [
+        "The bond can be up to 4 weeks' rent; the landlord must give you a receipt and lodge it with Tenancy Services within 23 working days.",
+        "Budget for the bond plus rent in advance: at NZD $500 a week, 4 weeks' bond plus 2 weeks' advance is $3,000 up front.",
+        "Read the tenancy agreement carefully before signing and keep a signed copy.",
+        "Inspect the property with the landlord before moving in and record its condition and any damage on the inspection report.",
+        "Only tenants who sign the agreement are covered by the Residential Tenancies Act 1986; if you're a flatmate who isn't on the lease, you don't have the same protections."
+      ],
+      "sourceUrl": "https://www.tenancy.govt.nz/starting-a-tenancy/new-to-tenancy/information-for-new-tenants/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "Most student and visitor visa holders aren't eligible for free public health care, so you need full medical and travel insurance, though accident injuries are covered for everyone by ACC.",
+      "tips": [
+        "Suitable medical and travel insurance is a condition of every New Zealand student visa; many universities enrol you in a plan such as Studentsafe automatically, which meets the Code of Practice.",
+        "ACC covers treatment for accident injuries for everyone in New Zealand, visitors included, but not illness; your GP or provider lodges the claim.",
+        "Enrolling with a GP practice is free and makes visits cheaper; search Healthpoint for practices accepting new patients and check their fees first.",
+        "Call Healthline on 0800 611 116 for free 24/7 advice from a registered nurse, 1737 for mental health support, and 111 for emergencies.",
+        "Adults pay for dental care, and specialists need a GP referral."
+      ],
+      "sourceUrl": "https://www.immigration.govt.nz/live/setting-up-your-life-in-new-zealand/getting-health-care-and-finding-a-doctor/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "Get an IRD (tax) number and a New Zealand bank account early, because you need the IRD number to work and banks tax your interest at the highest rate without it.",
+      "tips": [
+        "Apply online as a \"new arrival\" with your passport details, Immigration New Zealand application number and most recent overseas tax number; approved IRD numbers arrive by text or email in about 2 days.",
+        "To get an IRD number on a student visa you need a fully functional NZ bank account or a completed IR997 customer due diligence form.",
+        "Some banks let you open an account from home and transfer money in before you arrive; you'll then activate it in person and verify your identity and address.",
+        "You may not have a permanent address at first, so ask your bank what it accepts during your first few weeks.",
+        "Give your bank your IRD number so interest is taxed correctly, and note that carrying more than NZD $10,000 in cash requires a Border Cash Report."
+      ],
+      "sourceUrl": "https://www.immigration.govt.nz/live/setting-up-your-life-in-new-zealand/managing-your-money-banking-and-taxes-in-new-zealand/banking-in-new-zealand/",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "City buses, trains and ferries are cheapest with a local transit card, and in Auckland an AT HOP card caps your spending at NZD $50 per 7 days.",
+      "tips": [
+        "In Auckland, tag on and off with an AT HOP card and you'll never pay more than NZD $50 in a 7-day period on buses, trains and inner-harbour ferries.",
+        "Paying contactless with a bank card or phone in Auckland gets a $20 daily cap instead, and concession fares aren't available with contactless.",
+        "Full-time students at registered Auckland tertiary institutes can get 40% off most buses, trains and ferries with a registered AT HOP card; ask your school if you qualify.",
+        "Mid-harbour, outer-harbour and Waiheke ferries don't count toward the $50 cap.",
+        "You can usually drive on your US or Canadian licence for your first 18 months; New Zealand drives on the left."
+      ],
+      "sourceUrl": "https://at.govt.nz/bus-train-ferry/at-hop-card/7-day-fare-cap-for-auckland-public-transport",
+      "lastVerifiedAt": 1796083200000
+    }
+  },
+  "PT": {
+    "housing": {
+      "summary": "Always rent with a written contract that your landlord communicates to the tax authority (Finanças), which protects you and lets you get electronic rent receipts.",
+      "tips": [
+        "Your lease must be in writing and communicated to Finanças; avoid informal cash-only arrangements.",
+        "Before signing, check the rent and payment dates, the deposit (caução) amount and return conditions, the contract length and exit terms, and which bills (water, electricity, gas, condominium) you pay.",
+        "Your landlord must issue electronic rent receipts through the Portal das Finanças, and you can check them there with your NIF.",
+        "If you're 18 to 35, look into the Porta 65 Jovem rent-support program, which you can apply for online even before you have a lease.",
+        "Report problems such as leaks to the landlord in writing and keep messages, photos and invoices as evidence."
+      ],
+      "sourceUrl": "https://www.gov.pt/guias/arrendar-e-comprar-casa",
+      "lastVerifiedAt": 1796083200000
+    },
+    "healthcare": {
+      "summary": "Foreign residents can use Portugal's public health service (SNS), but full cost coverage depends on linking your SNS user number to your NIF, Portuguese address and residence permit.",
+      "tips": [
+        "You'll be given an SNS user number (número de utente) the first time you visit a public health centre or hospital.",
+        "For the SNS to cover costs, your user number must be linked to your ID, your Portuguese NIF, your full address in Portugal and a valid residence authorisation.",
+        "Register at the health centre (centro de saúde) for your area; if you're living somewhere temporarily to study, you can register there for up to 12 months.",
+        "Call SNS 24 on 808 24 24 24 for clinical advice before going to a hospital emergency room; dial 112 for emergencies.",
+        "Until your residence permit is sorted, keep the private health insurance you used for your student visa active."
+      ],
+      "sourceUrl": "https://www.gov.pt/en/guias/migrantes-cuidados-de-saude-em-portugal",
+      "lastVerifiedAt": 1796083200000
+    },
+    "banking": {
+      "summary": "Get your Portuguese tax number (NIF) first: it's free, issued on the spot at a tax office, and you need it to open a bank account and sign up for phone or internet.",
+      "tips": [
+        "Request your NIF at a Finanças (tax office) counter, often inside a Loja do Cidadão or Espaço Cidadão; it's free and allocated immediately.",
+        "To open an account, bring your passport, your NIF, proof of residence in Portugal and proof of enrollment at your university.",
+        "You can open an account at any bank branch and will receive a debit card for everyday payments.",
+        "Your NIF is also needed for utility, phone and internet contracts, so get it in your first days.",
+        "Non-EU students must also apply to AIMA for a temporary residence permit within 90 days of arrival, and banks may ask for it later."
+      ],
+      "sourceUrl": "https://www.ubi.pt/entidade/world_preparation_arrival",
+      "lastVerifiedAt": 1796083200000
+    },
+    "transport": {
+      "summary": "In Lisbon, one Navegante card covers metro, buses, trams and trains, and the monthly Navegante Metropolitano pass costs €40 for the whole metro area.",
+      "tips": [
+        "The Navegante Metropolitano monthly pass costs €40 and covers all operators across the Lisbon Metropolitan Area.",
+        "If you only travel within one municipality (Lisbon, Amadora or Odivelas), the Navegante Municipal pass costs €30 per month.",
+        "Young people aged 4 to 23 can get the Sub23 pass free; you'll need ID, your NIF and a personalised Navegante card.",
+        "Passes can only be loaded on the personalised Navegante card, which requires an application form, ID, your NIF and a passport-style photo.",
+        "For occasional trips, use a Navegante ocasional card with Zapping credit; a single Metro ride costs €1.72 (€1.92 with a contactless bank card)."
+      ],
+      "sourceUrl": "https://www.metrolisboa.pt/en/buy/",
+      "lastVerifiedAt": 1796083200000
+    }
+  }
+}

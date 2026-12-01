@@ -17,8 +17,8 @@ Rootless/
   backend/     Express API (Node.js). Owns document storage, profile
                CRUD, user sync, and visa eligibility matching.
     scraper/   Node scripts that pull visa data from government sites
-    seed/      Python scripts that write seed data into Firebase
-  seed_cost_of_living.py / .json   Cost-of-living seed data (root level)
+    seed/      Python scripts and data files that write seed data into
+               Firebase (visa programs, cost of living, relocation guides)
 ```
 
 Two separate Node projects (`frontend/`, `backend/`) — install and run
@@ -151,6 +151,7 @@ service cloud.firestore {
     "countryVisaPrograms": { ".read": true, ".write": false },
     "appConfig": { ".read": true, ".write": false },
     "scraperMeta": { ".read": false, ".write": false },
+    "relocationGuides": { ".read": false, ".write": false },
     "users": {
       "$uid": {
         ".read": "$uid === auth.uid",
@@ -173,6 +174,10 @@ service cloud.firestore {
 }
 ```
 
+`relocationGuides` stays closed to clients on purpose: the frontend reads
+it through the backend (`GET /api/relocation-guides`), which uses the
+Admin SDK.
+
 Per CONTRIBUTING.md: any PR introducing a new top-level RTDB path or
 Firestore collection must add its rule here (and in the console) in the
 same PR — a path with no rule defaults to deny, and this has broken
@@ -186,8 +191,8 @@ python seed_visa_programs.py --data seed_visa_programs_ca_uk.json --cred path/to
 python seed_visa_programs.py --data seed_visa_programs_de_pt.json --cred path/to/serviceAccountKey.json --db-url https://<your-project>-default-rtdb.firebaseio.com
 python verify_visa_programs.py --cred path/to/serviceAccountKey.json --db-url https://<your-project>-default-rtdb.firebaseio.com
 
-cd ../..
 python seed_cost_of_living.py --data seed_cost_of_living.json --cred path/to/serviceAccountKey.json --db-url https://<your-project>-default-rtdb.firebaseio.com
+python seed_relocation_guides.py --data seed_relocation_guides.json --cred path/to/serviceAccountKey.json --db-url https://<your-project>-default-rtdb.firebaseio.com
 ```
 
 ## Verification checklist (run this after every merge to main)
