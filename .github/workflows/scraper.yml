@@ -58,7 +58,12 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Run the scraper (full phase-1 matrix)
+      # Pairs match what the app shows: the passports in
+      # frontend/src/lib/visaScope.js (SUPPORTED_PASSPORTS: US, CA) to each
+      # of the 10 supported destinations (AU, CA, DE, ES, GB, JP, MX, NL,
+      # NZ, PT). Canada -> Canada is skipped. Update this list if either
+      # side of visaScope.js changes.
+      - name: Run the scraper (US and Canadian passports, 10 destinations)
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           # Realtime Database URL, needed to publish results to the app
@@ -66,7 +71,7 @@ jobs:
           # works but the app keeps its old data. See appPublisher.js.
           FIREBASE_DATABASE_URL: ${{ secrets.FIREBASE_DATABASE_URL }}
         run: |
-          node run.js --pairs CA:GB,NZ:GB,JP:GB,AU:GB,MX:GB,GB:CA,NZ:CA,JP:CA,AU:CA,MX:CA,GB:NZ,CA:NZ,JP:NZ,AU:NZ,MX:NZ,GB:JP,CA:JP,NZ:JP,AU:JP,MX:JP,GB:AU,CA:AU,NZ:AU,JP:AU,MX:AU,GB:MX,CA:MX,NZ:MX,JP:MX,AU:MX
+          node run.js --pairs US:AU,US:CA,US:DE,US:ES,US:GB,US:JP,US:MX,US:NL,US:NZ,US:PT,CA:AU,CA:DE,CA:ES,CA:GB,CA:JP,CA:MX,CA:NL,CA:NZ,CA:PT
       - name: Upload scrape output as a downloadable artifact
         # Backup copy of results, viewable/downloadable from the
         # Actions run page even if Firestore isn't set up yet.
