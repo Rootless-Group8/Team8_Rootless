@@ -15,6 +15,7 @@ const { findAdapterFor } = require("./sources");
 const { createVisaRequirement, RecordStatus, toDbRow } = require("./models");
 const { logger, logPairError } = require("./logger");
 const { writeToFirestore } = require("./firestoreWriter");
+const { publishToApp } = require("./appPublisher");
 
 /**
  * Runs the scraper for every {origin, destination} pair given.
@@ -69,12 +70,16 @@ async function runScrape(pairs) {
 }
 
 /**
- * Writes results to two places:
+ * Writes results to three places:
  *   1. A timestamped local JSON file in output/ (useful for local
  *      debugging, and works even without Firebase credentials set up)
  *   2. Firestore, so the whole team can see results without running
  *      the scraper themselves (skipped automatically if
  *      FIREBASE_SERVICE_ACCOUNT isn't set -- see firestoreWriter.js)
+ *   3. The app's Realtime Database (requirements/{passport}/{destination}),
+ *      which the Visa Explorer and Comparison pages read. Only OK results
+ *      are published, and changed answers are logged to policyChanges
+ *      (needs FIREBASE_DATABASE_URL -- see appPublisher.js)
  */
 async function writeResults(results) {
   const rows = results.map(toDbRow);
@@ -94,6 +99,16 @@ async function writeResults(results) {
     // Don't let a Firestore hiccup erase the local JSON output that
     // already succeeded -- log it and move on.
     logger.error("Firestore write failed -- local JSON output is still saved", { error: err.message });
+  }
+
+  try {
+    // Puts OK results where the app reads them, and logs changed answers
+    // for review. See appPublisher.js.
+    await publishToApp(results);
+  } catch (err) {
+    logger.error("Publishing to the app's Realtime Database failed -- the app keeps its previous data", {
+      error: err.message,
+    });
   }
 
   return outPath;

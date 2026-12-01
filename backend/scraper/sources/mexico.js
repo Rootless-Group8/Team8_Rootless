@@ -37,7 +37,7 @@
 const axios = require("axios");
 const Tesseract = require("tesseract.js");
 const { SourceAdapter } = require("./base");
-const { createVisaRequirement, RecordStatus } = require("../models");
+const { createVisaRequirement, RecordStatus, RequirementType } = require("../models");
 
 const PAGE_URL = "https://www.inm.gob.mx/gobmx/word/index.php/paises-no-requieren-visa-para-mexico/";
 const IMAGE_URL = "https://www.inm.gob.mx/gobmx/word/wp-content/uploads/2024/03/PAI%CC%81SES-QUE-NO-REQUIEREN-VISA-2-02.jpg";
@@ -205,6 +205,7 @@ const mexicoAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.VISA_FREE,
         documentsRequired: ["valid passport", "Forma Migratoria Múltiple (FMM)", "proof of return/onward travel", "proof of accommodation"],
         sourceUrl: PAGE_URL,
         sourceName: this.name,

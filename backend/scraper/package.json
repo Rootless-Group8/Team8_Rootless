@@ -6,7 +6,8 @@
   "type": "commonjs",
   "scripts": {
     "start": "node run.js",
-    "scrape": "node run.js --pairs US:GB"
+    "scrape": "node run.js --pairs US:GB",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "axios": "^1.7.2",

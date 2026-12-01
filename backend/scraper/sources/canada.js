@@ -32,7 +32,7 @@
 const axios = require("axios");
 const cheerio = require("cheerio");
 const { SourceAdapter } = require("./base");
-const { createVisaRequirement, RecordStatus } = require("../models");
+const { createVisaRequirement, RecordStatus, RequirementType } = require("../models");
 
 const PAGE_URL =
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html";
@@ -122,6 +122,7 @@ const canadaAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.VISA_FREE,
         documentsRequired: ["valid passport (recommended even though not strictly required for land/sea travel)"],
         sourceUrl: PAGE_URL,
         sourceName: this.name,
@@ -158,6 +159,7 @@ const canadaAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.ETA,
         documentsRequired: ["Electronic Travel Authorization (eTA)", "valid passport"],
         sourceUrl: PAGE_URL,
         sourceName: this.name,
@@ -177,6 +179,7 @@ const canadaAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: true,
+        requirementType: RequirementType.VISA_REQUIRED,
         documentsRequired: documents,
         sourceUrl: PAGE_URL,
         sourceName: this.name,

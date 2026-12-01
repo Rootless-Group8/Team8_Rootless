@@ -9,6 +9,10 @@ name: Visa Scraper
 #   2. In this repo: Settings > Secrets and variables > Actions >
 #      New repository secret, named FIREBASE_SERVICE_ACCOUNT,
 #      containing the full contents of that downloaded JSON file.
+#   3. Add another repository secret, FIREBASE_DATABASE_URL, set to the
+#      Realtime Database URL (Firebase Console > Realtime Database, the
+#      URL at the top of the Data tab). This lets the scraper publish its
+#      results to the data the app's Visa Explorer reads.
 #
 # Without that secret set, the scraper still runs and saves results
 # as a downloadable file (see the "upload-artifact" step below) --
@@ -51,9 +55,16 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Run tests
+        run: npm test
+
       - name: Run the scraper (full phase-1 matrix)
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          # Realtime Database URL, needed to publish results to the app
+          # (requirements/{passport}/{destination}). Without it the run still
+          # works but the app keeps its old data. See appPublisher.js.
+          FIREBASE_DATABASE_URL: ${{ secrets.FIREBASE_DATABASE_URL }}
         run: |
           node run.js --pairs CA:GB,NZ:GB,JP:GB,AU:GB,MX:GB,GB:CA,NZ:CA,JP:CA,AU:CA,MX:CA,GB:NZ,CA:NZ,JP:NZ,AU:NZ,MX:NZ,GB:JP,CA:JP,NZ:JP,AU:JP,MX:JP,GB:AU,CA:AU,NZ:AU,JP:AU,MX:AU,GB:MX,CA:MX,NZ:MX,JP:MX,AU:MX
       - name: Upload scrape output as a downloadable artifact

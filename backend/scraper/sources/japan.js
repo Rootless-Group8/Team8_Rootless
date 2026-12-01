@@ -21,7 +21,7 @@
 
 const cheerio = require("cheerio");
 const { SourceAdapter } = require("./base");
-const { createVisaRequirement, RecordStatus } = require("../models");
+const { createVisaRequirement, RecordStatus, RequirementType } = require("../models");
 const { fetchRenderedHtml } = require("./browserFetch");
 
 const PAGE_URL = "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html";
@@ -99,6 +99,7 @@ const japanAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: false,
+        requirementType: RequirementType.VISA_FREE,
         documentsRequired: ["valid passport", "proof of onward/return travel", "proof of sufficient funds"],
         maxStayDuration: "90 days (15 or 30 days for a few specific countries -- see source notes)",
         sourceUrl: PAGE_URL,

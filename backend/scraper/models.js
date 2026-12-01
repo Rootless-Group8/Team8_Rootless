@@ -10,6 +10,16 @@
  * ONE place you should need to edit when the real schema lands.
  */
 
+// Entry categories the app's Visa Explorer understands (the visaTypes node in
+// the Realtime Database). Adapters set one of these on every OK record so
+// appPublisher.js never has to guess the category from free text.
+const RequirementType = Object.freeze({
+  VISA_FREE: "visa_free",
+  ETA: "eta",
+  VISA_REQUIRED: "visa_required",
+  SPECIAL_PRIVILEGE: "special_privilege",
+});
+
 const RecordStatus = Object.freeze({
   OK: "ok", // Data pulled and parsed successfully
   MISSING: "missing", // Source had no relevant info for this pair
@@ -26,6 +36,7 @@ function createVisaRequirement({
   originCountry,
   destinationCountry,
   visaRequired = null,
+  requirementType = null,
   documentsRequired = [],
   fee = null,
   processingTime = null,
@@ -39,6 +50,7 @@ function createVisaRequirement({
     originCountry,
     destinationCountry,
     visaRequired,
+    requirementType,
     documentsRequired,
     fee,
     processingTime,
@@ -61,6 +73,7 @@ function toDbRow(record) {
     origin_country: record.originCountry,
     destination_country: record.destinationCountry,
     visa_required: record.visaRequired,
+    requirement_type: record.requirementType,
     documents_required: JSON.stringify(record.documentsRequired),
     fee: record.fee,
     processing_time: record.processingTime,
@@ -73,4 +86,4 @@ function toDbRow(record) {
   };
 }
 
-module.exports = { RecordStatus, createVisaRequirement, toDbRow };
+module.exports = { RecordStatus, RequirementType, createVisaRequirement, toDbRow };

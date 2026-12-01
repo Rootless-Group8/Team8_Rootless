@@ -26,7 +26,7 @@
 
 const cheerio = require("cheerio");
 const { SourceAdapter } = require("./base");
-const { createVisaRequirement, RecordStatus } = require("../models");
+const { createVisaRequirement, RecordStatus, RequirementType } = require("../models");
 const { fetchRenderedHtml } = require("./browserFetch");
 
 const PAGE_URL =
@@ -83,6 +83,7 @@ const australiaAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: true, // technically still a visa, just automatic
+        requirementType: RequirementType.SPECIAL_PRIVILEGE,
         documentsRequired: ["valid New Zealand passport", "Special Category Visa (subclass 444) granted automatically on arrival"],
         sourceUrl: PAGE_URL,
         sourceName: this.name,
@@ -130,6 +131,7 @@ const australiaAdapter = new (class extends SourceAdapter {
         originCountry,
         destinationCountry,
         visaRequired: true, // ETA is technically a visa, just electronic/fast
+        requirementType: RequirementType.ETA,
         documentsRequired: ["Electronic Travel Authority (ETA) via the Australian ETA app", "valid passport", "AUD $20 service fee"],
         maxStayDuration: "3 months per visit, valid 12 months multiple entry",
         sourceUrl: PAGE_URL,
