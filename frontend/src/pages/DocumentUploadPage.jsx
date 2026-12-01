@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import FileUpload from '../components/FileUpload';
+import Button from '../components/Button';
 import Select from '../components/Select';
 import TextInput from '../components/TextInput';
 import { apiFetch } from '../lib/apiClient';
@@ -21,6 +22,8 @@ function formatExpiration(isoDateString) {
   return new Date(isoDateString).toLocaleDateString();
 }
 
+const DOCUMENT_TYPE_LABELS = Object.fromEntries(DOCUMENT_TYPES.map((t) => [t.value, t.label]));
+
 export default function DocumentUploadPage() {
   // One documentType applies to the whole upload session rather than
   // per-file, since FileUpload's onUpload only receives the file itself.
@@ -30,6 +33,8 @@ export default function DocumentUploadPage() {
   const [expirationDate, setExpirationDate] = useState('');
   const [documents, setDocuments] = useState([]);
   const [loadingDocuments, setLoadingDocuments] = useState(true);
+  const [busyId, setBusyId] = useState(null); // document being opened or deleted
+  const [actionError, setActionError] = useState('');
 
   async function loadDocuments() {
     setLoadingDocuments(true);
@@ -68,9 +73,47 @@ export default function DocumentUploadPage() {
     await loadDocuments();
   }
 
+  // Files are private in Firebase Storage, so each Open asks the backend
+  // for a short-lived signed link (GET /api/documents/:id, valid 15 min).
+  // The tab is opened before the request so pop-up blockers allow it.
+  async function openDocument(doc) {
+    setActionError('');
+    setBusyId(doc.id);
+    const tab = window.open('', '_blank');
+    try {
+      const data = await apiFetch(`/api/documents/${doc.id}`);
+      const downloadUrl = data?.document?.downloadUrl;
+      if (!downloadUrl) throw new Error('No download link was returned.');
+      if (tab) {
+        tab.location.href = downloadUrl;
+      } else {
+        window.location.assign(downloadUrl);
+      }
+    } catch (err) {
+      tab?.close();
+      setActionError(`Couldn't open ${doc.fileName}: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function deleteDocument(doc) {
+    if (!window.confirm(`Delete ${doc.fileName}? This can't be undone.`)) return;
+    setActionError('');
+    setBusyId(doc.id);
+    try {
+      await apiFetch(`/api/documents/${doc.id}`, { method: 'DELETE' });
+      setDocuments((prev) => prev.filter((d) => d.id !== doc.id));
+    } catch (err) {
+      setActionError(`Couldn't delete ${doc.fileName}: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   return (
     <div className="document-upload-page">
-      <h1 className="document-upload-page__title">Upload your documents</h1>
+      <h1 className="document-upload-page__title">Your documents</h1>
       <p className="document-upload-page__description">
         Add your passport scan and any other supporting documents. We accept PDF, JPEG, and PNG
         files up to 10MB.
@@ -98,7 +141,12 @@ export default function DocumentUploadPage() {
         onUpload={uploadDocument}
       />
 
-      <h2 className="document-list-heading">Your documents</h2>
+      <h2 className="document-list-heading">Saved documents</h2>
+      {actionError && (
+        <p role="alert" className="error-message">
+          {actionError}
+        </p>
+      )}
       {loadingDocuments ? (
         <p className="loading-message">Loading...</p>
       ) : documents.length === 0 ? (
@@ -107,12 +155,35 @@ export default function DocumentUploadPage() {
         <ul className="document-list">
           {documents.map((doc) => (
             <li key={doc.id} id={`doc-${doc.id}`} className="document-list-item">
-              <span className="document-list-item__name">{doc.fileName}</span>
-              {doc.expirationDate && (
-                <span className="document-list-item__expiration">
-                  Expires {formatExpiration(doc.expirationDate)}
+              <div className="document-list-item__info">
+                <span className="document-list-item__name">{doc.fileName}</span>
+                <span className="document-list-item__meta">
+                  {[
+                    DOCUMENT_TYPE_LABELS[doc.documentType],
+                    doc.uploadedAt && `Uploaded ${formatExpiration(doc.uploadedAt)}`,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </span>
-              )}
+                {doc.expirationDate && (
+                  <span className="document-list-item__expiration">
+                    Expires {formatExpiration(doc.expirationDate)}
+                  </span>
+                )}
+              </div>
+              <div className="document-list-item__actions">
+                <Button
+                  label={busyId === doc.id ? 'Working...' : 'Open'}
+                  onClick={() => openDocument(doc)}
+                  disabled={busyId === doc.id}
+                />
+                <Button
+                  label="Delete"
+                  variant="secondary"
+                  onClick={() => deleteDocument(doc)}
+                  disabled={busyId === doc.id}
+                />
+              </div>
             </li>
           ))}
         </ul>
