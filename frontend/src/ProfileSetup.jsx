@@ -8,16 +8,18 @@ import TextInput from "./components/TextInput";
 import Select from "./components/Select";
 import Button from "./components/Button";
 import ProgressIndicator from "./components/ProgressIndicator";
+import { SUPPORTED_PASSPORTS, STUDENT_DESTINATIONS, toCountryOptions } from "./lib/visaScope";
 
 // Matches backend/src/services/profileService.js's RELOCATION_GOALS exactly.
+// Only tourist and student, the visa types we have data for.
 const RELOCATION_GOALS = [
   { value: "tourist_visit", label: "Tourist Visit" },
-  { value: "work", label: "Work" },
-  { value: "digital_nomad", label: "Digital Nomad" },
   { value: "student", label: "Student" },
-  { value: "long_term_residency", label: "Long-Term Residency" },
-  { value: "permanent_move", label: "Permanent Move" },
 ];
+
+function keepIfAllowed(value, allowed) {
+  return allowed.includes(value) ? value : "";
+}
 
 const EMPTY_FORM = {
   firstName: "",
@@ -58,9 +60,14 @@ export default function ProfileSetup() {
     loadCountries();
   }, []);
 
-  const countryOptions = Object.entries(countries)
-    .map(([code, c]) => ({ value: code, label: c.name }))
-    .sort((a, b) => a.label.localeCompare(b.label));
+  const countryOptions = toCountryOptions(countries);
+  // The checklist is built from this profile, so passport and destination
+  // are limited to what we have data for: US/CA passports and the 10
+  // countries with seeded visa programs.
+  const passportOptions = toCountryOptions(countries, SUPPORTED_PASSPORTS);
+  const destinationOptions = toCountryOptions(countries, STUDENT_DESTINATIONS).filter(
+    (o) => o.value !== form.citizenship,
+  );
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -87,6 +94,14 @@ export default function ProfileSetup() {
             ...EMPTY_FORM,
             ...existing,
             email: existing.email || auth.currentUser.email || "",
+            // Clear values saved before the lists were narrowed, so the
+            // user picks again instead of silently keeping an unsupported one.
+            citizenship: keepIfAllowed(existing.citizenship, SUPPORTED_PASSPORTS),
+            destinationCountry: keepIfAllowed(existing.destinationCountry, STUDENT_DESTINATIONS),
+            relocationGoal: keepIfAllowed(
+              existing.relocationGoal,
+              RELOCATION_GOALS.map((g) => g.value),
+            ),
           });
         } else {
           setForm((prev) => ({ ...prev, email: auth.currentUser.email || "" }));
@@ -101,7 +116,12 @@ export default function ProfileSetup() {
   }, [authReady]);
 
   function updateField(name, value) {
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => {
+      const next = { ...prev, [name]: value };
+      // Your own country isn't a destination option, so clear it if picked.
+      if (name === "citizenship" && value === prev.destinationCountry) next.destinationCountry = "";
+      return next;
+    });
   }
 
   function validate() {
@@ -208,10 +228,10 @@ export default function ProfileSetup() {
       />
       <Select
         label="Citizenship / Passport country"
-        placeholder="Select a country"
+        placeholder="Select your passport"
         value={form.citizenship}
         onChange={(v) => updateField("citizenship", v)}
-        options={countryOptions}
+        options={passportOptions}
         error={errors.citizenship}
       />
       <Select
@@ -227,7 +247,7 @@ export default function ProfileSetup() {
         placeholder="Select a country"
         value={form.destinationCountry}
         onChange={(v) => updateField("destinationCountry", v)}
-        options={countryOptions}
+        options={destinationOptions}
         error={errors.destinationCountry}
       />
       <Select

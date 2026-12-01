@@ -37,7 +37,7 @@ describe('validateProfilePayload', () => {
       citizenship: 'United States',
       currentCountry: 'United States',
       destinationCountry: 'Portugal',
-      relocationGoal: 'digital_nomad',
+      relocationGoal: 'student',
       plannedArrivalDate: '2027-01-01',
     });
     expect(errors).toEqual({});
@@ -63,11 +63,12 @@ describe('validateProfilePayload', () => {
     expect(errors.relocationGoal).toBeDefined();
   });
 
-  test('accepts digital_nomad and student as valid relocation goals', () => {
-    expect(RELOCATION_GOALS).toContain('digital_nomad');
-    expect(RELOCATION_GOALS).toContain('student');
-    expect(validateProfilePayload({ relocationGoal: 'digital_nomad' })).toEqual({});
+  test('allows only tourist_visit and student as relocation goals', () => {
+    expect(RELOCATION_GOALS).toEqual(['tourist_visit', 'student']);
+    expect(validateProfilePayload({ relocationGoal: 'tourist_visit' })).toEqual({});
     expect(validateProfilePayload({ relocationGoal: 'student' })).toEqual({});
+    expect(validateProfilePayload({ relocationGoal: 'digital_nomad' }).relocationGoal).toBeDefined();
+    expect(validateProfilePayload({ relocationGoal: 'work' }).relocationGoal).toBeDefined();
   });
 
   test('flags a planned arrival date in the past', () => {

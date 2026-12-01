@@ -1,7 +1,11 @@
-// Shared scope for the Visa Explorer's two tabs.
+import { ref, get } from "firebase/database";
+import { rtdb } from "../firebase/config";
+
+// The countries Rootless has data for, shared by the Visa Explorer, Visa
+// Comparison, profile setup and the Visa Life Planner.
 //
 // Tourist data (requirements/{passport}/{destination}) is only seeded for
-// US and Canadian passports, so both tabs offer just those two passports
+// US and Canadian passports, so passport pickers offer just those two
 // rather than listing every country and then telling most people there's
 // no data.
 export const SUPPORTED_PASSPORTS = ["US", "CA"];
@@ -39,4 +43,31 @@ export function formatIsoDate(isoDate) {
     year: "numeric",
     timeZone: "UTC",
   });
+}
+
+// Older life events and profiles stored countries as free text ("Canada").
+// Returns the ISO code for a code or an exact country name, or "" when it
+// can't be matched.
+export function toCountryCode(value, countries) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  const text = value.trim();
+  if (countries[text.toUpperCase()]) return text.toUpperCase();
+  const match = Object.entries(countries).find(
+    ([, c]) => c.name?.toLowerCase() === text.toLowerCase(),
+  );
+  return match ? match[0] : "";
+}
+
+const PROGRAM_CATEGORIES = ["tourist_visitor", "student"];
+
+// Tourist and student programs for one country from
+// countryVisaPrograms/{code}, as [{ value: programKey, label: name }].
+// Work visas are left out since the app only covers tourist and student.
+export async function loadVisaPrograms(code) {
+  const snap = await get(ref(rtdb, `countryVisaPrograms/${code}`));
+  const programs = snap.val() || {};
+  return Object.entries(programs)
+    .filter(([, p]) => PROGRAM_CATEGORIES.includes(p.category))
+    .map(([key, p]) => ({ value: key, label: p.name || key }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 }

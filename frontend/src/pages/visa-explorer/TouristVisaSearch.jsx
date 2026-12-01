@@ -4,7 +4,7 @@ import { rtdb } from "../../firebase/config";
 import Select from "../../components/Select";
 import Button from "../../components/Button";
 import SourceCitation from "../../components/SourceCitation";
-import { SUPPORTED_PASSPORTS, toCountryOptions } from "./visaExplorerData";
+import { SUPPORTED_PASSPORTS, toCountryOptions } from "../../lib/visaScope";
 
 // Tourist tab: entry rules for a short visit, read from
 // requirements/{passport}/{destination}. US and Canadian passports only,

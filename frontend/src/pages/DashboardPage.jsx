@@ -11,6 +11,7 @@ const sidebarLinks = [
   { to: "/visa-comparison", label: "Compare Visas" },
   { to: "/cost-of-living", label: "Cost of Living" },
   { to: "/affordability", label: "Affordability Calculator" },
+  { to: "/relocation-guides", label: "Relocation Guides" },
   { to: "/checklist", label: "Checklist" },
   { to: "/community-tips", label: "Community Tips" },
   { to: "/life-planner", label: "Visa Life Planner" },

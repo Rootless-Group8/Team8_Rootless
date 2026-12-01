@@ -4,7 +4,7 @@ import { rtdb } from "../firebase/config";
 import Select from "../components/Select";
 import Button from "../components/Button";
 import SourceCitation from "../components/SourceCitation";
-import { SUPPORTED_PASSPORTS, toCountryOptions } from "./visa-explorer/visaExplorerData";
+import { SUPPORTED_PASSPORTS, toCountryOptions } from "../lib/visaScope";
 
 // NOTE on scope: the sprint story describes this as comparing "2-3 visa
 // types side by side" fed by a multi-select on the Visa Explorer results

@@ -9,6 +9,7 @@ const checklistRoutes = require('./routes/checklistRoutes');
 const deadlineRoutes = require('./deadlineRoutes');
 const eligibilityRoutes = require('./eligibilityRoutes');
 const costOfLivingRoutes = require('./routes/costOfLivingRoutes');
+const relocationGuideRoutes = require('./routes/relocationGuideRoutes');
 const lifeEventRoutes = require('./routes/lifeEventRoutes');
 const lifeEventImpactRoutes = require('./routes/lifeEventImpactRoutes');
 const rankingRoutes = require('./rankingRoutes');
@@ -52,6 +53,7 @@ function createApp({ db } = {}) {
     app.use('/api/eligibility', eligibilityRoutes(db));
   }
   if (db) app.use('/api/cost-of-living', costOfLivingRoutes(db));
+  if (db) app.use('/api/relocation-guides', relocationGuideRoutes(db));
 
   // Central error handler - never leak stack traces or internals to clients.
   // eslint-disable-next-line no-unused-vars

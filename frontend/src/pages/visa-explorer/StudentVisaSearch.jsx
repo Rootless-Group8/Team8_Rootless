@@ -10,7 +10,7 @@ import {
   toCountryOptions,
   daysUntil,
   formatIsoDate,
-} from "./visaExplorerData";
+} from "../../lib/visaScope";
 
 // Student tab: the detailed student visa programs for the 10 seeded
 // countries, from /api/eligibility (purpose=study). With an arrival date
