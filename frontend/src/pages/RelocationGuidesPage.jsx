@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { ref, get } from "firebase/database";
 import { rtdb } from "../firebase/config";
+import { apiFetch } from "../lib/apiClient";
 import "./RelocationGuidesPage.css";
 import SourceCitation from "../components/SourceCitation";
+import Select from "../components/Select";
 
 // Order controls both tab order and which section shows by default.
 // Adding a second country only ever requires new data at
@@ -17,99 +19,78 @@ const SECTIONS = [
 
 export default function RelocationGuidesPage() {
   const [countries, setCountries] = useState({});
+  const [guides, setGuides] = useState({});
   const [loadingReference, setLoadingReference] = useState(true);
   const [destination, setDestination] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | loading | found | not_found | error
-  const [guide, setGuide] = useState(null);
+  const [loadError, setLoadError] = useState(false);
   const [activeSection, setActiveSection] = useState(SECTIONS[0].key);
 
+  // Guides come from the backend (GET /api/relocation-guides) because the
+  // database rules don't let the browser read relocationGuides/ directly.
+  // They're small, so load them all once and only list countries that
+  // actually have one, instead of offering all 193.
   useEffect(() => {
-    async function loadCountries() {
+    async function loadReferenceData() {
       try {
-        const snap = await get(ref(rtdb, "countries"));
-        setCountries(snap.val() || {});
+        const [countriesSnap, guidesData] = await Promise.all([
+          get(ref(rtdb, "countries")),
+          apiFetch("/api/relocation-guides"),
+        ]);
+        setCountries(countriesSnap.val() || {});
+        setGuides(guidesData.guides || {});
       } catch (err) {
-        console.error("Failed to load countries:", err);
+        console.error("Failed to load relocation guides:", err);
+        setLoadError(true);
       } finally {
         setLoadingReference(false);
       }
     }
-    loadCountries();
+    loadReferenceData();
   }, []);
 
-  const countryOptions = Object.entries(countries)
-    .map(([code, c]) => ({ code, name: c.name }))
+  const countryOptions = Object.keys(guides)
+    .map((code) => ({ code, name: countries[code]?.name || code }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  async function handleDestinationChange(code) {
+  function handleDestinationChange(code) {
     setDestination(code);
     setActiveSection(SECTIONS[0].key);
-
-    if (!code) {
-      setStatus("idle");
-      setGuide(null);
-      return;
-    }
-
-    setStatus("loading");
-    try {
-      const snap = await get(ref(rtdb, `relocationGuides/${code}`));
-      if (snap.exists()) {
-        setGuide(snap.val());
-        setStatus("found");
-      } else {
-        setGuide(null);
-        setStatus("not_found");
-      }
-    } catch (err) {
-      console.error("Relocation guide lookup failed:", err);
-      setStatus("error");
-    }
   }
 
   if (loadingReference) {
     return <p className="loading-message">Loading country data...</p>;
   }
 
+  const guide = destination ? guides[destination] : null;
   const activeSectionData = guide ? guide[activeSection] : null;
 
   return (
     <div className="relocation-guides-page">
       <h1>Relocation Guides</h1>
       <p>See what to expect for housing, healthcare, banking, and transport before you move.</p>
+      {countryOptions.length > 0 && (
+        <p className="placeholder-note">
+          Guides are available for {countryOptions.map((c) => c.name).join(", ")}.
+        </p>
+      )}
 
-      <div className="form-field relocation-guides-select">
-        <label htmlFor="destination">Destination country</label>
-        <select
-          id="destination"
+      <div className="relocation-guides-select">
+        <Select
+          label="Destination country"
+          placeholder="Select a country"
           value={destination}
-          onChange={(e) => handleDestinationChange(e.target.value)}
-        >
-          <option value="">Select a country</option>
-          {countryOptions.map((c) => (
-            <option key={c.code} value={c.code}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+          onChange={handleDestinationChange}
+          options={countryOptions.map((c) => ({ value: c.code, label: c.name }))}
+        />
       </div>
 
-      {status === "loading" && <p className="loading-message">Loading guide...</p>}
-
-      {status === "not_found" && (
-        <p className="placeholder-note">
-          No relocation guide is available yet for {countries[destination]?.name}. Phase 1 only
-          covers a small set of destinations so far.
-        </p>
-      )}
-
-      {status === "error" && (
+      {loadError && (
         <p className="error-message" role="alert">
-          Couldn't load the relocation guide. Try again.
+          Couldn't load relocation guides. Try refreshing the page.
         </p>
       )}
 
-      {status === "found" && guide && (
+      {guide && (
         <div className="relocation-guides-content">
           {/* Plain state-driven tabs, not routing — switching sections
               never reloads the page or changes the URL. */}

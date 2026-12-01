@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
+import { ref, get } from "firebase/database";
+import { rtdb } from "../firebase/config";
 import { apiFetch } from "../lib/apiClient";
+import {
+  STUDENT_DESTINATIONS,
+  toCountryOptions,
+  toCountryCode,
+  loadVisaPrograms,
+} from "../lib/visaScope";
 import Button from "../components/Button";
 import TextInput from "../components/TextInput";
+import Select from "../components/Select";
 import FormContainer from "../components/FormContainer";
 import "./VisaLifePlannerPage.css";
 
@@ -44,22 +53,56 @@ export default function VisaLifePlannerPage() {
   const [formDetails, setFormDetails] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
+  // Country names and each country's visa programs, for the dropdowns and
+  // for showing names instead of codes on the event cards.
+  const [countries, setCountries] = useState({});
+  const [programsByCountry, setProgramsByCountry] = useState({}); // code -> [{ value, label }]
+
   useEffect(() => {
-    loadEvents();
+    get(ref(rtdb, "countries"))
+      .then((snap) => setCountries(snap.val() || {}))
+      .catch((err) => console.error("Failed to load countries:", err));
   }, []);
 
-  async function loadEvents() {
-    setLoading(true);
-    setLoadError("");
-    try {
-      const data = await apiFetch("/api/life-events");
-      setEvents(data.events || []);
-    } catch (err) {
-      setLoadError(err.message || "Couldn't load your life events.");
-    } finally {
-      setLoading(false);
-    }
+  // Fetch programs for every country in use (saved events plus the one
+  // picked in the form), once per country.
+  const countriesInUse = [
+    ...new Set(
+      [...events.map((ev) => ev.destinationCountry), form.destinationCountry].filter((code) =>
+        STUDENT_DESTINATIONS.includes(code),
+      ),
+    ),
+  ];
+  const missingPrograms = countriesInUse.filter((code) => !programsByCountry[code]).join(",");
+
+  useEffect(() => {
+    if (!missingPrograms) return;
+    missingPrograms.split(",").forEach((code) => {
+      loadVisaPrograms(code)
+        .then((options) => setProgramsByCountry((prev) => ({ ...prev, [code]: options })))
+        .catch((err) => console.error(`Failed to load visa programs for ${code}:`, err));
+    });
+  }, [missingPrograms]);
+
+  const destinationOptions = toCountryOptions(countries, STUDENT_DESTINATIONS);
+  const visaTypeOptions = programsByCountry[form.destinationCountry] || [];
+
+  function countryLabel(code) {
+    return countries[code]?.name || code;
   }
+
+  function visaTypeLabel(event) {
+    const match = programsByCountry[event.destinationCountry]?.find((p) => p.value === event.visaType);
+    return match ? match.label : event.visaType;
+  }
+
+  // Load events once on mount. `loading` already starts true.
+  useEffect(() => {
+    apiFetch("/api/life-events")
+      .then((data) => setEvents(data.events || []))
+      .catch((err) => setLoadError(err.message || "Couldn't load your life events."))
+      .finally(() => setLoading(false));
+  }, []);
 
   function openCreateForm() {
     setEditingId(null);
@@ -79,7 +122,8 @@ export default function VisaLifePlannerPage() {
       date: event.date ? event.date.slice(0, 10) : "",
       status: event.status,
       visaType: event.visaType || "",
-      destinationCountry: event.destinationCountry || "",
+      // Older events stored the country as free text ("Canada").
+      destinationCountry: toCountryCode(event.destinationCountry, countries),
       notes: event.notes || "",
     });
     setFormError("");
@@ -223,18 +267,21 @@ export default function VisaLifePlannerPage() {
               </select>
             </div>
 
-            <TextInput
-              label="Visa type (optional)"
-              value={form.visaType}
-              onChange={(value) => setForm({ ...form, visaType: value })}
-              placeholder="e.g. Study Permit"
+            <Select
+              label="Destination country (optional)"
+              placeholder="Select a country"
+              value={form.destinationCountry}
+              onChange={(value) => setForm({ ...form, destinationCountry: value, visaType: "" })}
+              options={destinationOptions}
             />
 
-            <TextInput
-              label="Destination country (optional)"
-              value={form.destinationCountry}
-              onChange={(value) => setForm({ ...form, destinationCountry: value })}
-              placeholder="e.g. Canada"
+            <Select
+              label="Visa type (optional)"
+              placeholder={form.destinationCountry ? "Select a visa" : "Pick a country first"}
+              value={form.visaType}
+              onChange={(value) => setForm({ ...form, visaType: value })}
+              options={visaTypeOptions}
+              disabled={!form.destinationCountry}
             />
 
             <div className="form-field">
@@ -300,7 +347,12 @@ export default function VisaLifePlannerPage() {
               <p className="visa-life-planner-date">{formatDate(event.date)}</p>
               {(event.visaType || event.destinationCountry) && (
                 <p className="visa-life-planner-meta">
-                  {[event.visaType, event.destinationCountry].filter(Boolean).join(" — ")}
+                  {[
+                    event.visaType && visaTypeLabel(event),
+                    event.destinationCountry && countryLabel(event.destinationCountry),
+                  ]
+                    .filter(Boolean)
+                    .join(" — ")}
                 </p>
               )}
               {event.notes && <p className="visa-life-planner-notes">{event.notes}</p>}

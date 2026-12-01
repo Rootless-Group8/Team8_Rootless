@@ -20,6 +20,7 @@ import ChecklistPage from "./pages/ChecklistPage";
 import AffordabilityCalculatorPage from "./pages/AffordabilityCalculatorPage";
 import CommunityTipsPage from "./pages/CommunityTipsPage";
 import VisaLifePlannerPage from "./pages/VisaLifePlannerPage";
+import RelocationGuidesPage from "./pages/RelocationGuidesPage";
 
 export default function App() {
   const { user } = useAuth();
@@ -145,6 +146,14 @@ export default function App() {
                 <VisaLifePlannerPage />
               </ProtectedRoute>
             } 
+          />
+          <Route
+            path="/relocation-guides"
+            element={
+              <ProtectedRoute>
+                <RelocationGuidesPage />
+              </ProtectedRoute>
+            }
           />
         </Routes>
       </main>

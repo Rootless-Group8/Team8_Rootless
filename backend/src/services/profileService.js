@@ -4,16 +4,11 @@ const USERS_COLLECTION = 'users';
 
 /**
  * Allowed relocation goal values. Kept in sync with the frontend
- * RELOCATION_GOALS options in ProfileSetup.jsx.
+ * RELOCATION_GOALS options in ProfileSetup.jsx. Only tourist and student
+ * are offered because those are the only visa types with seeded data
+ * (and the only ones the checklist generator supports).
  */
-const RELOCATION_GOALS = [
-  'tourist_visit',
-  'work',
-  'digital_nomad',
-  'student',
-  'long_term_residency',
-  'permanent_move',
-];
+const RELOCATION_GOALS = ['tourist_visit', 'student'];
 
 /**
  * Editable relocation profile fields. Stored as a nested `profile` map on
