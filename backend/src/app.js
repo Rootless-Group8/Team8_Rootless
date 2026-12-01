@@ -10,7 +10,9 @@ const deadlineRoutes = require('./deadlineRoutes');
 const eligibilityRoutes = require('./eligibilityRoutes');
 const costOfLivingRoutes = require('./routes/costOfLivingRoutes');
 const lifeEventRoutes = require('./routes/lifeEventRoutes');
+const lifeEventImpactRoutes = require('./routes/lifeEventImpactRoutes');
 const rankingRoutes = require('./rankingRoutes');
+const communityTipRoutes = require('./routes/communityTipRoutes');
 
 function createApp({ db } = {}) {
   const app = express();
@@ -35,7 +37,12 @@ function createApp({ db } = {}) {
   app.use('/api/notifications', notificationRoutes);
   app.use('/api/reminders', reminderRoutes);
   app.use('/api/checklist', checklistRoutes);
+  // Impacts are mounted before the life event router so GET /:id doesn't
+  // treat "impacts" as an event ID. Without db the rules fall back to the
+  // default processing time.
+  app.use('/api/life-events/impacts', lifeEventImpactRoutes(db));
   app.use('/api/life-events', lifeEventRoutes);
+  app.use('/api/community-tips', communityTipRoutes);
   if (db) app.use('/api/deadlines', deadlineRoutes(db));
 
   if (db) {

@@ -1,14 +1,22 @@
 {
   "meta": {
     "source": "Rootless Realtime Database export",
-    "programsLastVerified": "2026-09-16",
+    "programsLastVerified": "2026-11-24",
     "passportCountriesWithRequirements": [
       "CA",
       "US"
     ],
     "destinationsWithPrograms": [
+      "AU",
       "CA",
-      "GB"
+      "DE",
+      "ES",
+      "GB",
+      "JP",
+      "MX",
+      "NL",
+      "NZ",
+      "PT"
     ]
   },
   "countries": {
@@ -2723,6 +2731,72 @@
     }
   },
   "programs": {
+    "AU": {
+      "student": [
+        {
+          "key": "student_visa",
+          "name": "Student Visa (Subclass 500)",
+          "eligibilityCriteria": [
+            "Be enrolled in a full-time course registered on CRICOS and hold a valid Confirmation of Enrolment (CoE) for every intended course when you apply and when the visa is decided",
+            "Be 6 years or older, and have adequate welfare arrangements if you are under 18",
+            "Be a genuine student who understands that study is the primary reason for the visa",
+            "Have enough money for travel, 12 months of living costs (see minimumRequiredFunds), course fees and any school costs for children",
+            "Hold Overseas Student Health Cover (OSHC) for the whole stay, starting from the day you arrive, unless an exception applies",
+            "Meet English language requirements, or fall into an exemption category",
+            "Apply from outside Australia, unless you hold an eligible visa and meet an exemption (rules in force from 2 October 2026)",
+            "Not bring partners or children to Australia unless an exemption applies (rules in force from 2 October 2026)",
+            "Meet Australia's health and character requirements and, if 18 or older, sign the Australian Values Statement"
+          ],
+          "requiredDocuments": [
+            "Online application through ImmiAccount",
+            "Valid passport and identity documents",
+            "Confirmation of Enrolment (CoE) for each course, or a letter of support or AASES form if exempt",
+            "Answers to the Genuine Student questions (in English, up to 150 words each) with supporting documents",
+            "English language test results, if required",
+            "Evidence of financial capacity, such as bank transaction statements showing the history of funds, or proof of parents' or partner's annual income",
+            "Evidence of Overseas Student Health Cover (OSHC)",
+            "Welfare arrangements and parental consent, for students under 18",
+            "Polio vaccination certificate, if you travelled from or spent time in a country at risk of polio",
+            "Biometrics and health exams, if requested"
+          ],
+          "fees": "From AUD $2,500 base application charge, with an extra charge for each family member who applies. Lower charges apply to eligible Pacific Island, Timor-Leste and ASEAN citizens and some ELICOS and Non-Award applicants. Health checks, police certificates and biometrics may cost extra.",
+          "processingTime": "25 to 213 days",
+          "validityDuration": "Up to 6 years, in line with your enrolment; the type and length of your course determine the grant period. You can travel in and out of Australia while the visa is valid and work up to 48 hours a fortnight while your course is in session (no limit for master's by research and doctoral students).",
+          "sourceUrl": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+          "lastVerified": "2026-11-10"
+        }
+      ],
+      "tourist_visitor": [
+        {
+          "key": "visitor_visa",
+          "name": "Visitor Visa (Subclass 600) - Tourist Stream",
+          "eligibilityCriteria": [
+            "Passport holders of some countries (for example the US, Canada, the UK and Japan) may be able to use an Electronic Travel Authority (subclass 601) or eVisitor (subclass 651) instead; check Home Affairs' visa options for your citizenship",
+            "Intend to visit Australia only, for tourism, a cruise or visiting family and friends, and not for business or medical treatment",
+            "Have, or have access to, enough money to support yourself during your stay",
+            "Not work in Australia (study or training of up to 3 months is allowed)",
+            "Be outside Australia when you apply and when the visa is decided",
+            "Be a genuine visitor who intends to stay temporarily and obey the visa conditions and stay period",
+            "Meet Australia's health and character requirements, and have paid back or arranged to pay back any debt to the Australian Government"
+          ],
+          "requiredDocuments": [
+            "Online application through ImmiAccount",
+            "Passport pages showing your photo, personal details, and issue and expiry dates",
+            "National identity card, if you have one, and proof of any change of name",
+            "Proof you have enough money for your stay and to leave Australia, such as 3 months of itemised personal bank statements, pay slips, tax records or credit card statements",
+            "Invitation letter from a relative or friend in Australia, if you are visiting them",
+            "Proof you have reasons to return home, such as a letter from your employer, proof of study, family ties, or property in your home country",
+            "Military service records, if applicable, and a police certificate if requested",
+            "Birth certificate showing both parents' names, for applicants under 18"
+          ],
+          "fees": "From AUD $250 base application charge. A lower charge applies to eligible Pacific Island and Timor-Leste citizens from 1 July 2026. Health checks, police certificates and biometrics may cost extra.",
+          "processingTime": "21 to 31 days",
+          "validityDuration": "Stay period is set on the grant letter case by case; generally 3 months, and up to 12 months in some circumstances. Can be granted for single or multiple entry. The visa cannot be extended in Australia.",
+          "sourceUrl": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
+          "lastVerified": "2026-11-10"
+        }
+      ]
+    },
     "CA": {
       "student": [
         {
@@ -2772,10 +2846,131 @@
             "Biometrics (fingerprints and photo) at a Visa Application Centre"
           ],
           "fees": "CAD $100 visa fee + CAD $85 biometrics fee (approx. CAD $185 total per adult); capped at CAD $500 for a family of 5 or more applying together",
-          "processingTime": "Varies by country of application. IRCC publishes current estimates by country on its processing-times tool; recent published figures include roughly 22 days for applicants from the United States and 27 days for applicants from India (as of April 2026).",
+          "processingTime": "22 to 27 days",
           "validityDuration": "Up to 10 years or until passport expiry, whichever comes first; usually multiple-entry",
           "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html",
           "lastVerified": "2026-09-16"
+        }
+      ]
+    },
+    "DE": {
+      "tourist_visitor": [
+        {
+          "key": "schengen_visitor_visa",
+          "name": "Schengen Visitor Visa (Short Stay)",
+          "eligibilityCriteria": [
+            "Nationals of many countries (for example the US, Canada, the UK and Australia) can visit visa-free for up to 90 days in any 180-day period; check the Foreign Office visa table for your citizenship",
+            "Hold a passport valid for at least 3 months beyond your planned departure from the Schengen area",
+            "Germany must be your sole or main destination for a German mission to handle your application",
+            "Show the purpose and conditions of your stay, such as an invitation, hotel booking or travel itinerary",
+            "Show you can pay for your stay and your return journey",
+            "Have travel health insurance valid across the Schengen area with at least 30,000 EUR coverage"
+          ],
+          "requiredDocuments": [
+            "Valid passport (at least 2 blank pages, issued within the last 10 years)",
+            "Completed Schengen visa application form",
+            "Recent biometric passport photo",
+            "Travel health insurance certificate (minimum 30,000 EUR coverage)",
+            "Proof of accommodation or invitation from a host in Germany",
+            "Proof of sufficient funds",
+            "Flight or travel itinerary",
+            "Biometrics (fingerprints and photo) at the visa appointment"
+          ],
+          "fees": "€90 per adult; €45 for children aged 6 to under 12; free for children under 6. Some groups (such as students on study trips) are exempt, and external visa service providers may charge an extra fee.",
+          "processingTime": "About 15 days",
+          "validityDuration": "Up to 90 days within any 180-day period across the Schengen area; single, double or multiple entry depending on the visa granted",
+          "sourceUrl": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870",
+          "lastVerified": "2026-10-05"
+        }
+      ],
+      "student": [
+        {
+          "key": "student_visa",
+          "name": "National Visa for Study (Section 16b)",
+          "eligibilityCriteria": [
+            "Be admitted to a German university or a preparatory college (Studienkolleg), including any required preparatory language course",
+            "Prove you can cover living costs for one year: at least €11,904 (€992 per month), usually through a blocked account (Sperrkonto), a formal obligation (Verpflichtungserklärung) by a person in Germany, or a scholarship",
+            "Show the language skills required for your course (German or English, depending on the language of instruction)",
+            "Have health insurance cover; statutory health insurance starts once you enrol, so travel health insurance may be needed for the period before that",
+            "The foreigners authority in Germany usually has to approve your application before the visa can be issued"
+          ],
+          "requiredDocuments": [
+            "Valid passport",
+            "Completed national visa application form (VIDEX) and signed declarations",
+            "Biometric passport photo",
+            "Admission letter (Zulassungsbescheid) from a German university or preparatory college, stating the language of instruction",
+            "Proof of language skills for the course",
+            "Proof of funds: blocked account confirmation, scholarship confirmation, or formal obligation (Verpflichtungserklärung)",
+            "Proof of health insurance",
+            "Motivation letter and CV, where your mission asks for them",
+            "Proof of accommodation in Germany, where requested",
+            "Biometrics (fingerprints and photo) at the visa appointment"
+          ],
+          "fees": "€75 national visa fee (non-refundable, usually paid at the appointment); waived for people funded by a public scholarship. A separate residence permit fee is charged by the local foreigners authority in Germany.",
+          "processingTime": "28 to 84 days",
+          "validityDuration": "The initial national visa is valid for a limited period (up to one year); after arrival, the local foreigners authority issues and extends a residence permit for study",
+          "sourceUrl": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870",
+          "lastVerified": "2026-10-05"
+        }
+      ]
+    },
+    "ES": {
+      "student": [
+        {
+          "key": "estancia_por_estudios",
+          "name": "Study Visa (Estancia por Estudios)",
+          "eligibilityCriteria": [
+            "Full-time enrollment (minimum 20 hours/week) at an authorized educational institution in Spain, or doctoral studies, training activities, or an approved mobility/internship/volunteer program",
+            "Required for programs longer than 90 days; shorter programs may qualify for a Schengen short-stay visa instead",
+            "Proof of financial means equivalent to 100% of Spain's IPREM per month, covering the student (plus 75% for a first accompanying family member and 50% for each additional one)",
+            "Valid health insurance with full coverage in Spain (no deductible, copayment, or coverage limit), minimum 30,000 EUR / 50,000 USD",
+            "No disqualifying health conditions under the 2005 International Health Regulations",
+            "For stays over 180 days: a criminal record certificate covering the past 5 years of residence, apostilled and translated into Spanish"
+          ],
+          "requiredDocuments": [
+            "Completed national visa application form",
+            "Valid passport (at least 1 year validity, 2 blank pages, issued within the last 10 years)",
+            "Proof of acceptance from the Spanish educational institution",
+            "Proof of payment of enrollment/tuition fees, or documentation of an exemption or exchange agreement",
+            "Proof of financial means: 3 months of personal bank statements, or a financial sponsorship letter/notarized parental support letter, or proof of a scholarship/loan covering the required amount",
+            "Health insurance certificate meeting Spain's coverage requirements",
+            "Medical certificate (issued within 90 days of application)",
+            "For stays over 180 days: FBI criminal record certificate, apostilled by the US Department of State and translated into Spanish"
+          ],
+          "fees": "As of January 1, 2026: $160 USD for US citizens, $106 USD for other nationalities; different rates apply for citizens of Australia, Bangladesh, Ethiopia, and Canada based on reciprocity. Fee is non-refundable even if the visa is denied.",
+          "processingTime": "About 30 days",
+          "validityDuration": "Visa is valid for the full stay if 6 months or less. For stays longer than 6 months, the visa is valid for 365 days, after which the student must apply for a Foreigner Identity Card (TIE) within 1 month of entering Spain.",
+          "sourceUrl": "https://www.exteriores.gob.es/Consulados/losangeles/en/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx",
+          "lastVerified": "2026-11-03"
+        }
+      ],
+      "tourist_visitor": [
+        {
+          "key": "schengen_visitor_visa",
+          "name": "Schengen Visitor Visa (Short Stay)",
+          "eligibilityCriteria": [
+            "Nationals of many countries (for example the US, Canada, the UK and Australia) can visit visa-free for up to 90 days in any 180-day period; a visa is needed only if your citizenship is on the EU visa-required list",
+            "Spain must be your only or main destination for a Spanish consulate to handle your application",
+            "Apply at the consulate covering the place where you legally reside",
+            "Show the purpose of your trip, enough money for the stay, and that you intend to leave the Schengen area before the visa expires",
+            "Have travel medical insurance valid across the Schengen area with at least 30,000 EUR coverage"
+          ],
+          "requiredDocuments": [
+            "Completed Schengen visa application form",
+            "Recent passport photo",
+            "Valid passport (issued within the last 10 years, valid at least 3 months beyond departure, with at least 2 blank pages)",
+            "Proof of residence in the consulate's district",
+            "Travel medical insurance (minimum 30,000 EUR coverage)",
+            "Documents showing the purpose of the trip, such as flight and accommodation bookings or an invitation",
+            "Proof of financial means for the stay",
+            "Proof of intent to leave, such as a return ticket",
+            "Visa fee payment"
+          ],
+          "fees": "USD $94 for applicants over 12; USD $47 for children aged 6 to 11; free for children aged 5 and under (Miami consulate; other consulates publish fees in their local currency). The fee is not refunded if the visa is refused.",
+          "processingTime": "15 to 45 days",
+          "validityDuration": "Up to 90 days within any 180-day period across the Schengen area",
+          "sourceUrl": "https://exteriores.gob.es/Consulados/miami/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+          "lastVerified": "2026-11-03"
         }
       ]
     },
@@ -2798,7 +2993,7 @@
             "Biometric information (fingerprints and photo) at a UKVCAS appointment"
           ],
           "fees": "£135 for up to 6 months; long-term options available (2, 5, or 10 years) for frequent visitors",
-          "processingTime": "Standard service aims for a decision within 3 weeks; priority and super-priority services are available for an extra fee",
+          "processingTime": "About 21 days",
           "validityDuration": "Up to 6 months per visit; long-term visas allow repeat visits within a 2/5/10-year window",
           "sourceUrl": "https://www.gov.uk/standard-visitor",
           "lastVerified": "2026-09-16"
@@ -2824,10 +3019,308 @@
             "ATAS certificate, for certain postgraduate courses"
           ],
           "fees": "£558 to apply from outside the UK (same fee to extend or switch from inside the UK), plus the Immigration Health Surcharge",
-          "processingTime": "3 weeks if applying from outside the UK; 8 weeks if applying from inside the UK",
+          "processingTime": "21 to 56 days",
           "validityDuration": "Up to 5 years for degree-level courses if you're 18 or over; up to 2 years for below-degree-level courses",
           "sourceUrl": "https://www.gov.uk/student-visa",
           "lastVerified": "2026-09-16"
+        }
+      ]
+    },
+    "JP": {
+      "student": [
+        {
+          "key": "student_visa",
+          "name": "Student Visa (Status of Residence: Student)",
+          "eligibilityCriteria": [
+            "Accepted to study at a Japanese university, junior college, college of technology, high school, vocational school, Japanese language school or equivalent institution",
+            "Hold a Certificate of Eligibility (COE) for the Student status, applied for by a proxy in Japan (usually the school) at a regional immigration services bureau",
+            "Show that you, or a sponsor, can pay tuition and living costs for the stay (expense support statement submitted with the COE application)",
+            "Apply at the Japanese embassy or consulate covering your place of residence after the COE is issued",
+            "Applications without a COE are possible but need many more supporting documents and can take several months"
+          ],
+          "requiredDocuments": [
+            "Valid passport",
+            "One visa application form",
+            "One photograph meeting the specified standard",
+            "Certificate of Eligibility (original or one copy, or a printed or displayed copy of an electronic COE)",
+            "For the COE application in Japan: COE application form, photo, expense support documents and a confirmation form completed by the school",
+            "Other documents depending on your nationality; check the Japanese embassy or consulate in your area"
+          ],
+          "fees": "Charged at the standard visa fee, about 15,000 yen for a single-entry visa from 1 July 2026, paid in local currency (for example USD $101 at the Embassy of Japan in the US). No fee is charged for the COE application, and some nationalities are exempt or pay different amounts.",
+          "processingTime": "37 to 97 days",
+          "validityDuration": "The visa must be used within 3 months of issue. The period of stay is set individually by the Minister of Justice, up to 4 years and 3 months. Part-time work requires separate permission to engage in activity other than that permitted (generally up to 28 hours per week).",
+          "sourceUrl": "https://www.mofa.go.jp/j_info/visit/visa/long/visa6.html",
+          "lastVerified": "2026-11-10"
+        }
+      ],
+      "tourist_visitor": [
+        {
+          "key": "temporary_visitor_visa",
+          "name": "Temporary Visitor Visa (Short-Term Stay)",
+          "eligibilityCriteria": [
+            "Nationals of 74 visa-exempt countries and regions (for example the US, Canada, the UK and Australia) can visit without a visa, usually for up to 90 days; check MOFA's visa exemption list for your citizenship",
+            "For stays of up to 90 days for tourism, visiting friends or relatives, business (without pay), conferences or short study, with no paid activities in Japan",
+            "Apply at the Japanese embassy or consulate covering your place of residence; a visa cannot be applied for inside Japan",
+            "Residents of Australia, Brazil, Cambodia, Canada, Saudi Arabia, South Africa, Taiwan, the UK and the US can apply online through JAPAN eVISA for a single-entry tourism visa",
+            "Show the purpose of the trip and that you can pay for it, with a detailed travel plan and return flight"
+          ],
+          "requiredDocuments": [
+            "Visa application form, signed by the applicant",
+            "Valid passport",
+            "One recent passport-type photo",
+            "Proof of lawful residence in the country where you apply, if you are not a citizen of it",
+            "Detailed travel itinerary with dates, activities, locations and accommodation in Japan",
+            "Flight itinerary covering the whole trip, including the return flight",
+            "Recent bank statement (at least one month), or a guarantor's ID and bank statement if someone else is paying",
+            "Letter of invitation and letter of guarantee, if visiting relatives or friends or for business"
+          ],
+          "fees": "From 1 July 2026, about 15,000 yen for a single-entry visa and about 30,000 yen for a multiple-entry visa, paid in local currency (for example USD $101 single entry and USD $201 double or multiple entry at the Embassy of Japan in the US). No fee is charged if the visa is not issued, and some nationalities are exempt or pay different amounts.",
+          "processingTime": "About 7 days",
+          "validityDuration": "A single-entry visa must be used within 3 months of issue; on landing you are given a period of stay of 15, 30 or 90 days (up to 90 days). Extensions are allowed only in exceptional humanitarian cases.",
+          "sourceUrl": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
+          "lastVerified": "2026-11-10"
+        }
+      ]
+    },
+    "MX": {
+      "student": [
+        {
+          "key": "temporary_resident_student_visa",
+          "name": "Temporary Resident Student Visa (Residente Temporal Estudiante)",
+          "eligibilityCriteria": [
+            "Program, course, training, or research lasts longer than 180 days (shorter stays may qualify for a visitor permit instead of a student visa)",
+            "Accepted by an institution within Mexico's National Educational System (public or private)",
+            "Prove economic solvency, either through qualifying income or a qualifying bank balance (see minimumRequiredFunds)",
+            "No disqualifying criminal history under Mexican immigration law",
+            "Applicants receiving a scholarship directly from the Mexican government are exempt from the economic solvency requirement"
+          ],
+          "requiredDocuments": [
+            "Completed visa application form",
+            "Valid passport (original plus a photocopy of the photo/data page)",
+            "Letter of acceptance from the institution, stating program level, course name, start and end dates, and fees",
+            "Proof of economic solvency: either qualifying monthly income or a qualifying 3-month average bank balance (ink-stamped bank statements only, electronic statements are not accepted without an original stamp)",
+            "Passport-style photograph meeting the consulate's size and background specifications",
+            "Consular fee payment (accepted payment method varies by consulate)"
+          ],
+          "fees": "Varies by consulate location; for example, the San Diego consulate charges a non-refundable USD $56 processing fee (cash only) in 2026. Contact the nearest Mexican consulate for the current fee.",
+          "processingTime": "1 to 14 days",
+          "validityDuration": "Single-entry visa valid for 180 days; holder must apply to Mexico's National Migration Institute (INM) for a residence card within 30 days of entering Mexico to remain for the full program length",
+          "sourceUrl": "https://consulmex.sre.gob.mx/vancouver/index.php/es/temporary-student-resident-visa",
+          "lastVerified": "2026-11-03"
+        }
+      ],
+      "tourist_visitor": [
+        {
+          "key": "visitor_visa",
+          "name": "Visitor Visa without Permission to Conduct Remunerated Activities",
+          "eligibilityCriteria": [
+            "Nationals of many countries (for example the US and Canada) can visit Mexico visa-free for up to 180 days; check whether your citizenship needs a visa",
+            "For stays of up to 180 days with no paid work in Mexico, such as tourism, business meetings, short courses or visiting family",
+            "Hold a valid passport; if you are not a citizen of the country where you apply, show proof of legal stay there",
+            "Show official documents proving at least one of: ties to your place of residence, economic solvency, an invitation from a public or private organisation, or another qualifying purpose such as scientific research or a federally sponsored event"
+          ],
+          "requiredDocuments": [
+            "Completed visa application form",
+            "Valid passport (original)",
+            "Proof of legal stay in the country of application, if you are not a citizen of that country",
+            "Supporting documents for your category: proof of ties to your place of residence, proof of economic solvency, or an invitation letter",
+            "Consular fee payment",
+            "Biometrics and an interview at the consulate appointment"
+          ],
+          "fees": "USD $54 consular fee for processing and issuing the visa (Presidio consulate). Fees are set under Mexico's Federal Rights Law and can differ by consulate and nationality.",
+          "processingTime": "1 to 14 days",
+          "validityDuration": "Allows stays of up to 180 days; entry is still subject to approval by an immigration officer at the port of entry",
+          "sourceUrl": "https://consulmex.sre.gob.mx/presidio/index.php/visas/30-visas/151-without-permission",
+          "lastVerified": "2026-11-03"
+        }
+      ]
+    },
+    "NL": {
+      "tourist_visitor": [
+        {
+          "key": "schengen_visitor_visa",
+          "name": "Schengen Visa (Short Stay, Type C)",
+          "eligibilityCriteria": [
+            "Needed by nationals of countries on the Schengen visa list who plan to visit the Netherlands (tourism, family or friends, business) for up to 90 days in any 180-day period; whether you need one depends on your nationality",
+            "You usually apply in the country where you live, through a VFS Global or TLScontact application centre or a Dutch embassy or consulate-general; you can apply up to 6 months before the trip and at least 15 days before travel",
+            "Your passport must have been issued in the last 10 years, be valid for at least 3 months after you leave the Schengen area, and have at least 2 empty visa pages",
+            "Show at least EUR 55 per day of stay for travel and living costs (this also applies to minors), from your own funds or a sponsor's",
+            "Have travel medical insurance valid in all Schengen countries for the whole stay, with at least EUR 30,000 cover including hospital care, emergency treatment and repatriation",
+            "Show ties to your country of residence (for example employment, studies, property or family), and legal residence there if you are not a national of that country"
+          ],
+          "requiredDocuments": [
+            "Completed and signed online Schengen visa application form (printed, with its unique code)",
+            "Passport issued within the last 10 years, valid at least 3 months after leaving the Schengen area, with at least 2 empty visa pages",
+            "Recent colour passport photo, 3.5 cm x 4.5 cm, light background (not needed when applying through an external service provider)",
+            "Proof of legal residence in the country where you apply (passport, residence permit, visa or work permit)",
+            "Proof of ties to your country of residence (employer statement with 3 months of bank statements or payslips, business registration or tax return, proof of enrolment, or similar)",
+            "Proof of funds of at least EUR 55 per day: 3 months of bank statements and recent payslips, or a sponsorship form from the person paying",
+            "Proof of accommodation for the whole trip (hotel booking, rental agreement, or a sponsorship/private accommodation form from your host)",
+            "Travel reservation to and from the Schengen area in your name (a paid ticket is not required)",
+            "Travel medical insurance valid in all Schengen countries with at least EUR 30,000 cover",
+            "When visiting family or friends: a copy of the host's Dutch passport or ID card, or valid Dutch residence permit",
+            "For minors travelling without one or both parents: birth certificate extract, signed consent form and a copy of the non-travelling parent's passport"
+          ],
+          "fees": "EUR 90 for adults; EUR 45 for children aged 6 to 11; free for children under 6 (Netherlands Worldwide, consular fees 2026). Some groups are exempt, such as certain students, teachers and researchers, and applicants covered by visa facilitation agreements. VFS Global or TLScontact also charge a service fee, which varies by location and is payable even when the visa fee is waived.",
+          "processingTime": "15 to 45 days",
+          "validityDuration": "Up to 90 days within any 180-day period across the Schengen area; the validity and number of entries on the visa sticker are set by the consulate for each application",
+          "sourceUrl": "https://www.netherlandsworldwide.nl/visa-the-netherlands/step-by-step-schengen-visa",
+          "lastVerified": "2026-11-24"
+        }
+      ],
+      "student": [
+        {
+          "key": "student_residence_permit",
+          "name": "Residence Permit for Study at a University or University of Applied Sciences (with MVV)",
+          "eligibilityCriteria": [
+            "For non-EU/EEA/Swiss students who want to study in the Netherlands for more than 90 days at a university (WO) or university of applied sciences (HBO)",
+            "Your educational institution must be a sponsor recognised by the IND; the institution applies on your behalf and pays the fee, and you cannot apply yourself",
+            "Be enrolled in a full-time study programme and make enough progress, earning at least 50% of the credits in each study year",
+            "Meet the income requirement: in 2026, at least EUR 1,130.77 per month for higher professional education (HBO) or university",
+            "Most nationalities also need an MVV (provisional residence permit/entry visa), applied for together with the residence permit; nationals of Australia, Canada, Japan, Monaco, New Zealand, Vatican City, the United Kingdom, the United States, South Korea, Switzerland and EU/EEA countries are exempt",
+            "Your passport must be valid for at least another 6 months",
+            "You may need a tuberculosis (TB) test at the public health service (GGD) within 3 months of receiving the residence permit, if the institution indicated one when applying"
+          ],
+          "requiredDocuments": [
+            "Valid passport (valid for at least another 6 months)",
+            "Proof of admission to and enrolment in a full-time programme at an IND-recognised sponsor institution",
+            "Proof of sufficient means of support (2026: at least EUR 1,130.77 per month for HBO or university), confirmed to the IND by the institution",
+            "Other documents on the educational institution's own list (the IND says the institution has the list you need)",
+            "Legalised official foreign documents, translated into Dutch, English, French or German where required",
+            "TB test at the GGD after arrival, if the institution indicated one"
+          ],
+          "fees": "EUR 254 for a first application for study, all education levels (IND fee table, current in November 2026). The educational institution pays it, and it is not refunded if the application is refused. IND fees change every 1 January.",
+          "processingTime": "14 to 60 days",
+          "validityDuration": "Valid for the length of the study programme plus 3 months, up to a maximum of 5 years (a preparatory year counts as part of the study). The MVV entry visa is valid for 90 days. Students may work up to 16 hours a week, or full-time in June, July and August, only with a work permit (TWV) obtained by the employer.",
+          "sourceUrl": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
+          "lastVerified": "2026-11-24"
+        }
+      ]
+    },
+    "NZ": {
+      "student": [
+        {
+          "key": "fee_paying_student_visa",
+          "name": "Fee Paying Student Visa",
+          "eligibilityCriteria": [
+            "For international students paying their own tuition (including with help from family, a loan or a partial scholarship) for full-time study at an approved New Zealand education provider that has signed the Education (Pastoral Care of Tertiary and International Learners) Code of Practice 2021",
+            "Have an offer of place from the provider (an unconditional offer before approval) and show tuition fees are paid for 1 course or 1 year, whichever is shorter; offshore applicants can pay after approval in principle, before the visa is issued",
+            "Show enough money for living costs: NZD $20,000 a year for tertiary or other non-compulsory study of 1 year or more, or NZD $1,667 a month for shorter study; school students (Years 1 to 13) need NZD $17,000 a year or NZD $1,417 a month. A sponsor, financial undertaking, scholarship or the Funds Transfer Scheme can be used instead",
+            "Have an onward ticket or money to buy one, in addition to your living funds",
+            "Hold acceptable travel and health insurance for the whole time you are on the visa (PhD students are exempt)",
+            "Be in good health (a chest X-ray may be required, for example if staying more than 6 months) and of good character (police certificates if you are 17 or older and will spend 24 months or more in New Zealand)",
+            "Children under 10 must be accompanied by a parent or legal guardian, unless living in an NZQA-approved school hostel"
+          ],
+          "requiredDocuments": [
+            "High-quality scan of your passport information page (passport valid for at least 3 months after your planned departure)",
+            "One acceptable photo",
+            "Offer of place from an approved education provider, or confirmation of enrolment for returning students",
+            "Evidence that tuition fees are paid, that you can pay them, or that you are exempt",
+            "Evidence of living-cost funds from a genuine source, or a sponsor's sharing ID",
+            "Financial Undertaking for a Student (INZ 1014), if you have a guarantor",
+            "Evidence of onward travel (a ticket or funds to buy one)",
+            "Chest X-ray or medical examination certificates, if required",
+            "Police certificates, if required",
+            "Evidence of guardianship arrangements, if accompanied by a parent or guardian",
+            "Certified English translations of any non-English police or medical certificates"
+          ],
+          "fees": "From NZD $850 per applicant: a NZD $485 application fee plus a NZD $265 immigration levy, plus the non-refundable NZD $100 International Visitor Conservation and Tourism Levy (IVL), per INZ's fee table with rates from 1 October 2024. Applicants in the Pacific band pay a lower NZD $270 application fee.",
+          "processingTime": "7 to 42 days",
+          "validityDuration": "Up to 4 years, normally for the period of study paid for or until the passport expires if sooner. Allows travel in and out of New Zealand while valid, and part-time work of up to 25 hours a week during study plus full-time work in scheduled holidays, depending on visa conditions.",
+          "sourceUrl": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+          "lastVerified": "2026-11-24"
+        }
+      ],
+      "tourist_visitor": [
+        {
+          "key": "visitor_visa",
+          "name": "Visitor Visa",
+          "eligibilityCriteria": [
+            "Needed if your passport is from a country without visa-waiver status with New Zealand. Citizens of visa waiver countries can usually travel on a New Zealand Electronic Travel Authority (NZeTA) instead: from NZD $17 plus the NZD $100 International Visitor Levy where it applies, valid for 2 years, for visits of up to 3 months at a time (6 months for UK citizens). Australian citizens need neither a visa nor an NZeTA",
+            "Be a genuine visitor to New Zealand and intend to leave at the end of your visit",
+            "Have at least NZD $1,000 for each month of your stay, or NZD $400 a month if your accommodation is already paid for; an acceptable sponsor can meet this instead",
+            "Show you can leave New Zealand at the end of your stay, with an onward ticket or proof you can buy one; the ticket money must be in addition to your living funds",
+            "Be in good health; you may be asked for a chest X-ray or medical examination",
+            "Be of good character; you may be asked for police certificates"
+          ],
+          "requiredDocuments": [
+            "High-quality scan of your passport information page, plus pages with previous visas or stamps if relevant",
+            "One acceptable photo",
+            "Proof of funds (at least NZD $1,000 a month, or NZD $400 a month if accommodation is prepaid), or sponsor forms and the sponsor's sharing ID if sponsored",
+            "Proof of genuine visit plans",
+            "Proof of onward travel (a ticket out of New Zealand or evidence you can buy one)",
+            "Police certificates, chest X-ray or medical examination, if requested",
+            "Documents for any partner or dependent children included in the application",
+            "English translations of any documents not in English"
+          ],
+          "fees": "From NZD $441 per applicant: a NZD $300 application fee plus a NZD $41 immigration levy, plus the non-refundable NZD $100 International Visitor Conservation and Tourism Levy (IVL), per INZ's fee table with rates from 1 October 2024. Applicants in the Pacific band pay a lower NZD $175 application fee.",
+          "processingTime": "11 to 14 days",
+          "validityDuration": "A multiple-entry visa allows stays of up to 6 months in each 12-month period; a single-entry visa allows up to 9 months in an 18-month period. The overall maximum is 9 months in any 18-month period.",
+          "sourceUrl": "https://www.immigration.govt.nz/visas/visitor-visa/",
+          "lastVerified": "2026-11-24"
+        }
+      ]
+    },
+    "PT": {
+      "tourist_visitor": [
+        {
+          "key": "schengen_visitor_visa",
+          "name": "Schengen Visitor Visa (Short Stay)",
+          "eligibilityCriteria": [
+            "Nationals of many countries (for example the US, Canada, the UK and Australia) can visit visa-free for up to 90 days in any 180-day period; check whether your citizenship needs a visa",
+            "Hold a passport valid for at least 3 months beyond your planned departure from the Schengen area",
+            "Portugal must be your main destination for a Portuguese mission to handle your application",
+            "Show the purpose of your stay, your accommodation and your return or onward travel",
+            "Show means of subsistence; Portugal's reference amounts are about €75 per entry plus €40 for each day of stay",
+            "Have travel medical insurance valid across the Schengen area with at least 30,000 EUR coverage"
+          ],
+          "requiredDocuments": [
+            "Completed and signed Schengen visa application form",
+            "Recent passport photo (35 mm x 45 mm)",
+            "Valid passport (valid at least 3 months beyond your planned departure)",
+            "Proof of legal residence, if you apply outside your country of nationality",
+            "Travel reservation (flights or itinerary)",
+            "Proof of accommodation for the whole stay, or a statement of responsibility from a host",
+            "Travel medical insurance (minimum 30,000 EUR coverage)",
+            "Proof of income and recent bank statements covering the stay",
+            "Biometrics (fingerprints and photo) at the visa appointment"
+          ],
+          "fees": "€90 per adult; €45 for children aged 6 to under 12; free for children under 6. External service providers may charge an extra fee.",
+          "processingTime": "15 to 45 days",
+          "validityDuration": "Up to 90 days within any 180-day period across the Schengen area; single, double or multiple entry depending on the visa granted",
+          "sourceUrl": "https://vistos.mne.gov.pt/en/",
+          "lastVerified": "2026-10-05"
+        }
+      ],
+      "student": [
+        {
+          "key": "student_visa",
+          "name": "Residence Visa for Higher Education Study (D4)",
+          "eligibilityCriteria": [
+            "Be admitted to, or meet the admission criteria for, an officially recognised higher education institution in Portugal",
+            "Show means of subsistence for the study period; the benchmark is Portugal's monthly minimum wage (€920 per month in 2026), and scholarship holders are exempt from proving it",
+            "Have travel insurance covering medical expenses, emergency assistance and repatriation",
+            "Have a clean criminal record, shown with a police clearance certificate from your country of origin or residence",
+            "Portuguese authorities are consulted before a national visa is issued"
+          ],
+          "requiredDocuments": [
+            "National visa application form, completed and signed",
+            "Two passport photos",
+            "Valid passport (valid at least 3 months beyond the intended stay)",
+            "Proof of legal residence, if you apply outside your country of nationality",
+            "Travel reservation",
+            "Travel insurance covering medical expenses, emergency assistance and repatriation",
+            "Authorisation for the Portuguese immigration authority to consult your criminal record",
+            "Police clearance certificate (valid for 3 months after issue)",
+            "Admission or acceptance letter from the higher education institution in Portugal",
+            "Proof of accommodation in Portugal",
+            "Proof of means of subsistence (bank statements or scholarship letter)"
+          ],
+          "fees": "€110 national visa fee (service provider charges may be extra), plus separate AIMA residence permit fees after arrival: about €247 at standard rates or about €186 with the 25% digital-procedure reduction, under the fee table in force since 1 March 2026",
+          "processingTime": "About 60 days",
+          "validityDuration": "The visa is valid for 4 months with two entries, during which you travel to Portugal and apply to AIMA for a residence permit for study; AIMA sets the permit period and renewal terms",
+          "sourceUrl": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency",
+          "lastVerified": "2026-10-05"
         }
       ]
     }

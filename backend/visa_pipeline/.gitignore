@@ -1,0 +1,6 @@
+*.db
+cache/*
+!cache/.gitkeep
+__pycache__/
+*.csv
+!data/title_overrides.csv

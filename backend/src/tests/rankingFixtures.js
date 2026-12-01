@@ -81,8 +81,17 @@ const data = {
       },
     },
   },
-  visaRequirements: {
-    IN: { GB: { requirement: 'visa_required' } },
+  requirements: {
+    IN: {
+      GB: {
+        requirementType: 'visa_required',
+        maxStayRaw: 'N/A',
+        notes: 'Apply online before travel.',
+        sourceUrl: '',
+        lastVerifiedAt: 1789611086781,
+        createdAt: 1789611086781,
+      },
+    },
   },
 };
 
