@@ -81,7 +81,12 @@ export default function AffordabilityCalculatorPage() {
     .map((loc) => ({ value: loc.slug, label: loc.name }))
     .sort((a, b) => a.label.localeCompare(b.label));
 
-  const destinationName = locations.find((loc) => loc.slug === destination)?.name;
+  const destinationLocation = locations.find((loc) => loc.slug === destination);
+  const destinationName = destinationLocation?.name;
+  // Estimates are in the destination's local currency, so money inputs
+  // must be entered in that same currency for the comparison to be valid.
+  const currency = costData?.currency || destinationLocation?.currency;
+  const currencySuffix = currency ? ` (${currency})` : "";
 
   async function handleDestinationChange(slug) {
     setDestination(slug);
@@ -206,7 +211,7 @@ export default function AffordabilityCalculatorPage() {
               onChange={setDurationMonths}
             />
             <TextInput
-              label="Tuition (optional)"
+              label={currency ? `Tuition (${currency}, optional)` : "Tuition (optional)"}
               type="number"
               placeholder="e.g. 8000"
               value={tuition}
@@ -216,7 +221,7 @@ export default function AffordabilityCalculatorPage() {
         )}
 
         <TextInput
-          label={visaType === "student" ? "Available funds" : "Your budget"}
+          label={`${visaType === "student" ? "Available funds" : "Your budget"}${currencySuffix}`}
           type="number"
           placeholder="e.g. 3000"
           value={budget}
