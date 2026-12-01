@@ -69,6 +69,7 @@ describe('getEligibleVisas', () => {
     expect(res.visas.map((v) => v.id).sort()).toEqual(['study_permit', 'visitor_visa']);
     expect(res.visas[0]).toHaveProperty('sourceUrl');
     expect(res.visas[0]).toHaveProperty('eligibilityCriteria');
+    expect(res.visas[0]).toHaveProperty('lastVerified');
   });
 
   test('includes the tourist entry rule from requirements/', async () => {

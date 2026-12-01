@@ -1,18 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ref, get } from "firebase/database";
 import { rtdb } from "../firebase/config";
-import Select from "../components/Select";
-import Button from "../components/Button";
-import SourceCitation from "../components/SourceCitation";
+import TouristVisaSearch from "./visa-explorer/TouristVisaSearch";
+import StudentVisaSearch from "./visa-explorer/StudentVisaSearch";
+import "./VisaExplorerPage.css";
 
+const TABS = [
+  { id: "tourist", label: "Tourist visa" },
+  { id: "student", label: "Student visa" },
+];
+
+// Visa Explorer with a Tourist | Student toggle. The selected tab lives in
+// the URL (?type=student) so links can open straight to it.
 export default function VisaExplorerPage() {
   const [countries, setCountries] = useState({});
   const [visaTypes, setVisaTypes] = useState({});
   const [loadingReference, setLoadingReference] = useState(true);
-  const [nationality, setNationality] = useState("");
-  const [destination, setDestination] = useState("");
-  const [result, setResult] = useState(null);
-  const [searchState, setSearchState] = useState("idle"); // idle | loading | found | not_found | error
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabRefs = useRef({});
+
+  const activeTab = searchParams.get("type") === "student" ? "student" : "tourist";
 
   useEffect(() => {
     async function loadReferenceData() {
@@ -32,36 +40,19 @@ export default function VisaExplorerPage() {
     loadReferenceData();
   }, []);
 
-  const countryOptions = Object.entries(countries)
-    .map(([code, data]) => ({ value: code, label: data.name }))
-    .sort((a, b) => a.label.localeCompare(b.label));
+  function selectTab(id) {
+    setSearchParams(id === "tourist" ? {} : { type: id }, { replace: true });
+  }
 
-  async function handleSearch(e) {
+  // Arrow keys move between tabs, per the WAI-ARIA tabs pattern.
+  function handleTabKeyDown(e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
-    if (!nationality || !destination) return;
-
-    if (nationality === destination) {
-      setSearchState("error");
-      setResult(null);
-      return;
-    }
-
-    setSearchState("loading");
-    try {
-      // Single-path lookup — pulls just this one requirement record instead
-      // of downloading the entire requirements tree client-side.
-      const snap = await get(ref(rtdb, `requirements/${nationality}/${destination}`));
-      if (snap.exists()) {
-        setResult(snap.val());
-        setSearchState("found");
-      } else {
-        setResult(null);
-        setSearchState("not_found");
-      }
-    } catch (err) {
-      console.error("Visa lookup failed:", err);
-      setSearchState("error");
-    }
+    const index = TABS.findIndex((t) => t.id === activeTab);
+    const step = e.key === "ArrowRight" ? 1 : -1;
+    const next = TABS[(index + step + TABS.length) % TABS.length].id;
+    selectTab(next);
+    tabRefs.current[next]?.focus();
   }
 
   if (loadingReference) {
@@ -71,66 +62,36 @@ export default function VisaExplorerPage() {
   return (
     <div className="visa-explorer-page">
       <h1>Visa Explorer</h1>
-      <p>Select your passport country and where you want to go.</p>
 
-      <form onSubmit={handleSearch} className="visa-explorer-form">
-        <Select
-          label="Passport country"
-          placeholder="Select a country"
-          value={nationality}
-          onChange={setNationality}
-          options={countryOptions}
-        />
+      <div className="visa-explorer-tabs" role="tablist" aria-label="Visa type">
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            ref={(el) => (tabRefs.current[tab.id] = el)}
+            type="button"
+            role="tab"
+            id={`visa-tab-${tab.id}`}
+            aria-selected={activeTab === tab.id}
+            aria-controls={`visa-panel-${tab.id}`}
+            tabIndex={activeTab === tab.id ? 0 : -1}
+            className={`visa-explorer-tab${activeTab === tab.id ? " is-active" : ""}`}
+            onClick={() => selectTab(tab.id)}
+            onKeyDown={handleTabKeyDown}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-        <Select
-          label="Destination country"
-          placeholder="Select a country"
-          value={destination}
-          onChange={setDestination}
-          options={countryOptions}
-        />
-
-        <Button type="submit" label="Check requirements" disabled={!nationality || !destination} />
-      </form>
-
-      <div aria-live="polite" className="visa-explorer-result">
-        {searchState === "error" && nationality === destination && (
-          <p role="alert" className="error-message">
-            Passport country and destination can't be the same.
-          </p>
-        )}
-
-        {searchState === "loading" && <p className="loading-message">Checking...</p>}
-
-        {searchState === "not_found" && (
-          <p className="placeholder-note">
-            No requirement data is seeded yet for {countries[nationality]?.name} →{" "}
-            {countries[destination]?.name}. Phase 1 only covers a small set of passport
-            countries so far.
-          </p>
-        )}
-
-        {searchState === "found" && result && (
-          <div className="visa-result-card">
-            <h2>
-              {countries[nationality]?.name} → {countries[destination]?.name}
-            </h2>
-            <p className="visa-requirement-badge">
-              {visaTypes[result.requirementType]?.label || result.requirementType}
-            </p>
-            {result.maxStayDays != null && (
-              <p>
-                <strong>Max stay:</strong>{" "}
-                {result.maxStayRaw || `${result.maxStayDays} days`}
-              </p>
-            )}
-            {result.notes && (
-              <p>
-                <strong>Notes:</strong> {result.notes}
-              </p>
-            )}
-            <SourceCitation lastVerifiedAt={result.lastVerifiedAt} sourceUrl={result.sourceUrl} />
-          </div>
+      <div
+        role="tabpanel"
+        id={`visa-panel-${activeTab}`}
+        aria-labelledby={`visa-tab-${activeTab}`}
+      >
+        {activeTab === "tourist" ? (
+          <TouristVisaSearch countries={countries} visaTypes={visaTypes} />
+        ) : (
+          <StudentVisaSearch countries={countries} />
         )}
       </div>
     </div>
