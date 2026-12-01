@@ -2,94 +2,96 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import CostOfLivingPage from "./CostOfLivingPage";
-import { get } from "firebase/database";
+import { apiFetch } from "../lib/apiClient";
 
-vi.mock("../firebase/config", () => ({
-  rtdb: {},
-}));
-
-vi.mock("firebase/database", () => ({
-  ref: vi.fn((db, path) => path),
-  get: vi.fn(),
+vi.mock("../lib/apiClient", () => ({
+  apiFetch: vi.fn(),
 }));
 
 beforeEach(() => {
   vi.clearAllMocks();
 });
 
-const COUNTRIES_SNAPSHOT = {
-  exists: () => true,
-  val: () => ({
-    CA: { name: "Canada" },
-    GB: { name: "United Kingdom" },
-  }),
+const LOCATIONS = {
+  locations: [
+    { name: "Canada", slug: "canada", currency: "CAD" },
+    { name: "Japan", slug: "japan", currency: "JPY" },
+  ],
 };
 
-function mockCostOfLivingLookup(result) {
-  // First call (component mount) resolves the countries list; second
-  // call (destination select) resolves the cost-of-living lookup.
-  get.mockResolvedValueOnce(COUNTRIES_SNAPSHOT).mockResolvedValueOnce(result);
+function notFoundError() {
+  const err = new Error("No cost of living data");
+  err.status = 404;
+  return err;
+}
+
+function mockApi(lookup) {
+  // First call (component mount) loads the destination list; second call
+  // (destination select) loads that destination's estimates.
+  apiFetch.mockResolvedValueOnce(LOCATIONS);
+  if (lookup instanceof Error) {
+    apiFetch.mockRejectedValueOnce(lookup);
+  } else {
+    apiFetch.mockResolvedValueOnce(lookup);
+  }
 }
 
 describe("CostOfLivingPage", () => {
-  it("shows the not-found state for a destination with no seeded data", async () => {
-    mockCostOfLivingLookup({ exists: () => false, val: () => null });
+  it("lists only the destinations returned by the API", async () => {
+    apiFetch.mockResolvedValueOnce(LOCATIONS);
 
     render(<CostOfLivingPage />);
-    const user = userEvent.setup();
 
     const select = await screen.findByLabelText("Destination country");
-    await user.selectOptions(select, "United Kingdom");
-
-    expect(
-      await screen.findByText(/Cost-of-living data isn't available yet for United Kingdom/),
-    ).toBeInTheDocument();
+    const labels = Array.from(select.options).map((o) => o.textContent);
+    expect(labels).toEqual(["Select a country", "Canada", "Japan"]);
+    expect(apiFetch).toHaveBeenCalledWith("/api/cost-of-living");
   });
 
-  it("renders a bar and amount for each numeric category", async () => {
-    mockCostOfLivingLookup({
-      exists: () => true,
-      val: () => ({
-        currency: "GBP",
-        period: "month",
-        categories: {
-          rent: { amount: 820, note: "1-bed outside city centre", sourceUrl: "https://example.com" },
-          utilities: { amount: 241, note: "Basic utilities", sourceUrl: "https://example.com" },
-          transport: { amount: 77, note: "Monthly pass", sourceUrl: "https://example.com" },
-          healthcare: { amount: 86, note: "IHS monthly equivalent", sourceUrl: "https://example.com" },
-        },
-      }),
+  it("renders an amount for each category, the total, and the last-updated date", async () => {
+    mockApi({
+      location: "Japan",
+      slug: "japan",
+      currency: "JPY",
+      lastUpdated: "2026-10-27",
+      monthlyEstimates: {
+        housing: 90000,
+        groceries: 45000,
+        transport: 12000,
+        utilities: 17000,
+        diningOut: 30000,
+      },
     });
 
     render(<CostOfLivingPage />);
     const user = userEvent.setup();
 
     const select = await screen.findByLabelText("Destination country");
-    await user.selectOptions(select, "United Kingdom");
+    await user.selectOptions(select, "Japan");
 
-    expect(await screen.findByText("GBP 820 / month")).toBeInTheDocument();
-    expect(screen.getByText("GBP 241 / month")).toBeInTheDocument();
-    expect(screen.getByText("GBP 77 / month")).toBeInTheDocument();
-    expect(screen.getByText("GBP 86 / month")).toBeInTheDocument();
+    expect(await screen.findByText("JPY 90000 / month")).toBeInTheDocument();
+    expect(screen.getByText("JPY 45000 / month")).toBeInTheDocument();
+    expect(screen.getByText("JPY 12000 / month")).toBeInTheDocument();
+    expect(screen.getByText("JPY 17000 / month")).toBeInTheDocument();
+    expect(screen.getByText("JPY 30000 / month")).toBeInTheDocument();
+    expect(screen.getByText("JPY 194000 / month")).toBeInTheDocument();
+    expect(screen.getByText(/Last updated Oct 27, 2026/)).toBeInTheDocument();
+    expect(apiFetch).toHaveBeenLastCalledWith("/api/cost-of-living/japan");
   });
 
-  it("shows a 'not applicable' note instead of a bar when a category's amount is null", async () => {
-    mockCostOfLivingLookup({
-      exists: () => true,
-      val: () => ({
-        currency: "CAD",
-        period: "month",
-        categories: {
-          rent: { amount: 1587, note: "1-bed outside city centre", sourceUrl: "https://example.com" },
-          utilities: { amount: 210, note: "Basic utilities", sourceUrl: "https://example.com" },
-          transport: { amount: 103, note: "Monthly pass", sourceUrl: "https://example.com" },
-          healthcare: {
-            amount: null,
-            note: "Canada provides universal public healthcare.",
-            sourceUrl: null,
-          },
-        },
-      }),
+  it("skips a category with no numeric amount instead of rendering it", async () => {
+    mockApi({
+      location: "Canada",
+      slug: "canada",
+      currency: "CAD",
+      lastUpdated: "2026-10-27",
+      monthlyEstimates: {
+        housing: 2100,
+        groceries: 450,
+        transport: 130,
+        utilities: 180,
+        diningOut: undefined,
+      },
     });
 
     render(<CostOfLivingPage />);
@@ -98,12 +100,32 @@ describe("CostOfLivingPage", () => {
     const select = await screen.findByLabelText("Destination country");
     await user.selectOptions(select, "Canada");
 
-    expect(
-      await screen.findByText(/Not applicable — Canada provides universal public healthcare\./),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("CAD 2100 / month")).toBeInTheDocument();
+    expect(screen.queryByText("Dining out")).not.toBeInTheDocument();
+    expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
+  });
 
-    // No amount/currency line should render for the null category — this
-    // would fail if the component tried to render "CAD null / month".
-    expect(screen.queryByText(/null/)).not.toBeInTheDocument();
+  it("shows the not-found state when the API has no data for a destination", async () => {
+    mockApi(notFoundError());
+
+    render(<CostOfLivingPage />);
+    const user = userEvent.setup();
+
+    const select = await screen.findByLabelText("Destination country");
+    await user.selectOptions(select, "Japan");
+
+    expect(
+      await screen.findByText(/Cost-of-living data isn't available yet for Japan/),
+    ).toBeInTheDocument();
+  });
+
+  it("shows an error when the destination list can't load", async () => {
+    apiFetch.mockRejectedValueOnce(new Error("network down"));
+
+    render(<CostOfLivingPage />);
+
+    expect(
+      await screen.findByText(/Couldn't load the list of destinations/),
+    ).toBeInTheDocument();
   });
 });
