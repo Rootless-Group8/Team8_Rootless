@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { ref, get } from "firebase/database";
-import { rtdb } from "../firebase/config";
+import { apiFetch } from "../lib/apiClient";
 import FormContainer from "../components/FormContainer";
 import Select from "../components/Select";
 import TextInput from "../components/TextInput";
@@ -8,17 +7,16 @@ import Button from "../components/Button";
 import ProgressIndicator from "../components/ProgressIndicator";
 import "./AffordabilityCalculatorPage.css";
 
-// Mirrors the category labels/order already established in
-// CostOfLivingPage, so the two features stay visually and
-// conceptually consistent since they read from the same
-// costOfLiving/{countryCode} data in Firebase.
+// Monthly categories returned by GET /api/cost-of-living/:location
+// (backend/src/services/costOfLivingService.js, CATEGORIES).
 const CATEGORY_LABELS = {
-  rent: "Rent",
-  utilities: "Utilities",
+  housing: "Housing",
+  groceries: "Groceries",
   transport: "Transport",
-  healthcare: "Healthcare",
+  utilities: "Utilities",
+  diningOut: "Dining out",
 };
-const CATEGORY_ORDER = ["rent", "utilities", "transport", "healthcare"];
+const CATEGORY_ORDER = ["housing", "groceries", "transport", "utilities", "diningOut"];
 
 const VISA_TYPES = [
   { value: "tourist", label: "Tourist / Visitor" },
@@ -29,8 +27,10 @@ const VISA_TYPES = [
  * AffordabilityCalculatorPage
  * Lets a user estimate whether their budget (tourist) or available
  * funds (student) realistically covers the cost of their trip or
- * move, using real cost-of-living data already seeded in Firebase
- * at costOfLiving/{countryCode} (the same data CostOfLivingPage reads).
+ * move, using the cost-of-living estimates served by the backend at
+ * /api/cost-of-living (costOfLivingEstimates in the Realtime Database).
+ * The destination list comes from that same endpoint, so it only offers
+ * the countries Rootless supports and that actually have cost data.
  *
  * For student visas, this estimate can also double as a rough gut
  * check against the "proof of funds" requirement many countries have
@@ -47,8 +47,9 @@ const VISA_TYPES = [
  *   <Route path="/affordability" element={<AffordabilityCalculatorPage />} />
  */
 export default function AffordabilityCalculatorPage() {
-  const [countries, setCountries] = useState({});
+  const [locations, setLocations] = useState([]); // [{ name, slug, currency }]
   const [loadingReference, setLoadingReference] = useState(true);
+  const [referenceError, setReferenceError] = useState(false);
 
   const [destination, setDestination] = useState("");
   const [visaType, setVisaType] = useState("");
@@ -62,47 +63,54 @@ export default function AffordabilityCalculatorPage() {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    async function loadCountries() {
+    async function loadLocations() {
       try {
-        const snap = await get(ref(rtdb, "countries"));
-        setCountries(snap.val() || {});
+        const data = await apiFetch("/api/cost-of-living");
+        setLocations(data?.locations || []);
       } catch (err) {
-        console.error("Failed to load countries:", err);
+        console.error("Failed to load cost-of-living locations:", err);
+        setReferenceError(true);
       } finally {
         setLoadingReference(false);
       }
     }
-    loadCountries();
+    loadLocations();
   }, []);
 
-  const countryOptions = Object.entries(countries)
-    .map(([code, c]) => ({ code: code, label: c.name }))
-    .map((c) => ({ value: c.code, label: c.label }))
+  const countryOptions = locations
+    .map((loc) => ({ value: loc.slug, label: loc.name }))
     .sort((a, b) => a.label.localeCompare(b.label));
 
-  async function handleDestinationChange(code) {
-    setDestination(code);
+  const destinationLocation = locations.find((loc) => loc.slug === destination);
+  const destinationName = destinationLocation?.name;
+  // Estimates are in the destination's local currency, so money inputs
+  // must be entered in that same currency for the comparison to be valid.
+  const currency = costData?.currency || destinationLocation?.currency;
+  const currencySuffix = currency ? ` (${currency})` : "";
+
+  async function handleDestinationChange(slug) {
+    setDestination(slug);
     setResult(null);
 
-    if (!code) {
+    if (!slug) {
       setCostStatus("idle");
       setCostData(null);
       return;
     }
 
     setCostStatus("loading");
+    setCostData(null);
     try {
-      const snap = await get(ref(rtdb, `costOfLiving/${code}`));
-      if (snap.exists()) {
-        setCostData(snap.val());
-        setCostStatus("found");
-      } else {
-        setCostData(null);
-        setCostStatus("not_found");
-      }
+      const data = await apiFetch(`/api/cost-of-living/${encodeURIComponent(slug)}`);
+      setCostData(data);
+      setCostStatus("found");
     } catch (err) {
-      console.error("Cost-of-living lookup failed:", err);
-      setCostStatus("error");
+      if (err.status === 404) {
+        setCostStatus("not_found");
+      } else {
+        console.error("Cost-of-living lookup failed:", err);
+        setCostStatus("error");
+      }
     }
   }
 
@@ -111,7 +119,7 @@ export default function AffordabilityCalculatorPage() {
     if (!costData || !visaType || !budget) return;
 
     const monthlyTotal = CATEGORY_ORDER.reduce((sum, key) => {
-      const amount = costData.categories[key]?.amount;
+      const amount = costData.monthlyEstimates?.[key];
       return typeof amount === "number" ? sum + amount : sum;
     }, 0);
 
@@ -157,9 +165,14 @@ export default function AffordabilityCalculatorPage() {
           outer heading, leaving no top-level heading for screen-reader
           users navigating by heading structure. */}
       <h1>Affordability Calculator</h1>
+      {referenceError && (
+        <p className="error-message" role="alert">
+          Couldn't load the list of destinations. Try refreshing the page.
+        </p>
+      )}
       <FormContainer
         title="Affordability calculator"
-        description="See whether your budget realistically covers your trip or move."
+        description="Estimate what a trip or move will cost and see whether your budget covers it."
         onSubmit={handleCalculate}
       >
         <Select
@@ -198,7 +211,7 @@ export default function AffordabilityCalculatorPage() {
               onChange={setDurationMonths}
             />
             <TextInput
-              label="Tuition (optional)"
+              label={currency ? `Tuition (${currency}, optional)` : "Tuition (optional)"}
               type="number"
               placeholder="e.g. 8000"
               value={tuition}
@@ -208,7 +221,7 @@ export default function AffordabilityCalculatorPage() {
         )}
 
         <TextInput
-          label={visaType === "student" ? "Available funds" : "Your budget"}
+          label={`${visaType === "student" ? "Available funds" : "Your budget"}${currencySuffix}`}
           type="number"
           placeholder="e.g. 3000"
           value={budget}
@@ -223,7 +236,7 @@ export default function AffordabilityCalculatorPage() {
 
         {costStatus === "not_found" && destination && (
           <p className="placeholder-note">
-            Cost-of-living data isn't available yet for {countries[destination]?.name}.
+            Cost-of-living data isn't available yet for {destinationName}.
           </p>
         )}
 
@@ -242,13 +255,13 @@ export default function AffordabilityCalculatorPage() {
             <h2>Estimated cost breakdown</h2>
             <ul className="affordability-breakdown-list">
               {CATEGORY_ORDER.map((key) => {
-                const category = costData.categories[key];
-                if (!category || typeof category.amount !== "number") return null;
+                const amount = costData.monthlyEstimates?.[key];
+                if (typeof amount !== "number") return null;
                 return (
                   <li key={key}>
                     <span>{CATEGORY_LABELS[key]}</span>
                     <span>
-                      {costData.currency} {category.amount} / {costData.period}
+                      {costData.currency} {amount} / month
                     </span>
                   </li>
                 );
