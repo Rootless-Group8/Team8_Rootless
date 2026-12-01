@@ -1,79 +1,96 @@
 import { useEffect, useState } from "react";
-import { ref, get } from "firebase/database";
-import { rtdb } from "../firebase/config";
+import { apiFetch } from "../lib/apiClient";
 import Select from "../components/Select";
-import SourceCitation from "../components/SourceCitation";
 
+// Monthly categories returned by GET /api/cost-of-living/:location
+// (backend/src/services/costOfLivingService.js, CATEGORIES). Same data the
+// Affordability Calculator uses, so the two pages always agree.
 const CATEGORY_LABELS = {
-  rent: "Rent",
-  utilities: "Utilities",
+  housing: "Housing",
+  groceries: "Groceries",
   transport: "Transport",
-  healthcare: "Healthcare",
+  utilities: "Utilities",
+  diningOut: "Dining out",
 };
 
-const CATEGORY_ORDER = ["rent", "utilities", "transport", "healthcare"];
+const CATEGORY_ORDER = ["housing", "groceries", "transport", "utilities", "diningOut"];
+
+// lastUpdated is a plain "YYYY-MM-DD" date. new Date("2026-10-27") parses
+// it as UTC midnight, which shows as the previous day in US time zones, so
+// build the date from its parts in local time instead.
+function formatLastUpdated(value) {
+  const match = typeof value === "string" && value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
 
 export default function CostOfLivingPage() {
-  const [countries, setCountries] = useState({});
+  const [locations, setLocations] = useState([]); // [{ name, slug, currency }]
   const [loadingReference, setLoadingReference] = useState(true);
+  const [referenceError, setReferenceError] = useState(false);
   const [destination, setDestination] = useState("");
   const [status, setStatus] = useState("idle"); // idle | loading | found | not_found | error
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    async function loadCountries() {
+    async function loadLocations() {
       try {
-        const snap = await get(ref(rtdb, "countries"));
-        setCountries(snap.val() || {});
+        const result = await apiFetch("/api/cost-of-living");
+        setLocations(result?.locations || []);
       } catch (err) {
-        console.error("Failed to load countries:", err);
+        console.error("Failed to load cost-of-living locations:", err);
+        setReferenceError(true);
       } finally {
         setLoadingReference(false);
       }
     }
-    loadCountries();
+    loadLocations();
   }, []);
 
-  const countryOptions = Object.entries(countries)
-    .map(([code, c]) => ({ value: code, label: c.name }))
+  const countryOptions = locations
+    .map((loc) => ({ value: loc.slug, label: loc.name }))
     .sort((a, b) => a.label.localeCompare(b.label));
 
-  async function handleDestinationChange(code) {
-    setDestination(code);
+  const destinationName = locations.find((loc) => loc.slug === destination)?.name;
 
-    if (!code) {
+  async function handleDestinationChange(slug) {
+    setDestination(slug);
+
+    if (!slug) {
       setStatus("idle");
       setData(null);
       return;
     }
 
     setStatus("loading");
+    setData(null);
     try {
-      const snap = await get(ref(rtdb, `costOfLiving/${code}`));
-      if (snap.exists()) {
-        setData(snap.val());
-        setStatus("found");
-      } else {
-        setData(null);
-        setStatus("not_found");
-      }
+      const result = await apiFetch(`/api/cost-of-living/${encodeURIComponent(slug)}`);
+      setData(result);
+      setStatus("found");
     } catch (err) {
-      console.error("Cost-of-living lookup failed:", err);
-      setStatus("error");
+      if (err.status === 404) {
+        setStatus("not_found");
+      } else {
+        console.error("Cost-of-living lookup failed:", err);
+        setStatus("error");
+      }
     }
   }
 
-  // Scale each category's bar relative to the highest numeric amount for
-  // this destination, so the visual breakdown is meaningful even though
-  // currencies and absolute values differ country to country. Categories
-  // with amount: null (e.g. Canada's healthcare) are excluded from the
-  // scale calculation and rendered as a note instead of a bar.
+  // Scale each category's bar relative to the highest amount for this
+  // destination, so the breakdown is meaningful even though currencies and
+  // absolute values differ country to country. Categories without a numeric
+  // amount are skipped.
   const numericAmounts = data
-    ? CATEGORY_ORDER.map((key) => data.categories[key]?.amount).filter(
+    ? CATEGORY_ORDER.map((key) => data.monthlyEstimates?.[key]).filter(
         (amt) => typeof amt === "number",
       )
     : [];
   const maxAmount = numericAmounts.length > 0 ? Math.max(...numericAmounts) : 1;
+  const monthlyTotal = numericAmounts.reduce((sum, amt) => sum + amt, 0);
+  const lastUpdated = data ? formatLastUpdated(data.lastUpdated) : null;
 
   if (loadingReference) {
     return <p className="loading-message">Loading country data...</p>;
@@ -83,6 +100,12 @@ export default function CostOfLivingPage() {
     <div className="cost-of-living-page">
       <h1>Cost of Living</h1>
       <p>See a monthly cost breakdown for a destination before you commit to moving there.</p>
+
+      {referenceError && (
+        <p className="error-message" role="alert">
+          Couldn't load the list of destinations. Try refreshing the page.
+        </p>
+      )}
 
       <div className="cost-of-living-select">
         <Select
@@ -98,8 +121,7 @@ export default function CostOfLivingPage() {
 
       {status === "not_found" && (
         <p className="placeholder-note">
-          Cost-of-living data isn't available yet for {countries[destination]?.name}. Phase 1
-          only covers a small set of destinations so far.
+          Cost-of-living data isn't available yet for {destinationName}.
         </p>
       )}
 
@@ -112,46 +134,39 @@ export default function CostOfLivingPage() {
       {status === "found" && data && (
         <div className="cost-of-living-breakdown">
           {CATEGORY_ORDER.map((key) => {
-            const category = data.categories[key];
-            if (!category) return null;
-            const hasAmount = typeof category.amount === "number";
-            const barWidth = hasAmount ? Math.round((category.amount / maxAmount) * 100) : 0;
+            const amount = data.monthlyEstimates?.[key];
+            if (typeof amount !== "number") return null;
+            const barWidth = Math.round((amount / maxAmount) * 100);
 
             return (
               <div className="cost-of-living-row" key={key}>
                 <div className="cost-of-living-row-label">
                   <span>{CATEGORY_LABELS[key]}</span>
-                  {hasAmount && (
-                    <span className="cost-of-living-amount">
-                      {data.currency} {category.amount} / {data.period}
-                    </span>
-                  )}
+                  <span className="cost-of-living-amount">
+                    {data.currency} {amount} / month
+                  </span>
                 </div>
-
-                {hasAmount ? (
-                  <div className="cost-of-living-bar-track">
-                    <div
-                      className="cost-of-living-bar-fill"
-                      style={{ width: `${barWidth}%` }}
-                    />
-                  </div>
-                ) : (
-                  <p className="placeholder-note cost-of-living-na-note">
-                    Not applicable — {category.note}
-                  </p>
-                )}
-
-                {hasAmount && category.note && (
-                  <p className="cost-of-living-note">{category.note}</p>
-                )}
-
-                <SourceCitation
-                  lastVerifiedAt={category.lastVerifiedAt}
-                  sourceUrl={category.sourceUrl}
-                />
+                <div className="cost-of-living-bar-track">
+                  <div className="cost-of-living-bar-fill" style={{ width: `${barWidth}%` }} />
+                </div>
               </div>
             );
           })}
+
+          <div className="cost-of-living-row cost-of-living-total">
+            <div className="cost-of-living-row-label">
+              <span>Estimated total</span>
+              <span className="cost-of-living-amount">
+                {data.currency} {monthlyTotal} / month
+              </span>
+            </div>
+          </div>
+
+          {lastUpdated && (
+            <p className="cost-of-living-note">
+              Estimated monthly costs. Last updated {lastUpdated}.
+            </p>
+          )}
         </div>
       )}
     </div>
