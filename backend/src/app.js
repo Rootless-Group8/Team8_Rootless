@@ -19,7 +19,17 @@ function createApp({ db } = {}) {
   app.use(cors());
   app.use(express.json());
 
-  app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
+  // Health check used by the hosting provider and the deploy pipeline. It is
+  // public and never touches Firebase, so it only reports that the process is
+  // up. RENDER_GIT_COMMIT is set by Render; the pipeline compares it to the
+  // commit it just deployed to confirm the new version is the one serving.
+  app.get('/health', (req, res) =>
+    res.status(200).json({
+      status: 'ok',
+      commit: process.env.RENDER_GIT_COMMIT || null,
+      uptimeSeconds: Math.round(process.uptime()),
+    })
+  );
 
   app.use('/api', userRoutes);
   app.use('/api/profile', profileRoutes);
