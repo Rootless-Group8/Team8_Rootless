@@ -94,4 +94,23 @@ async function writeToFirestore(rows) {
   return { written: rows.length, skipped: false };
 }
 
-module.exports = { writeToFirestore, getFirestore, getAdminApp };
+/**
+ * Shuts down the Firebase Admin app, if one was started. The Realtime
+ * Database keeps a live connection open, so without this a one-off run
+ * finishes its work but the Node process never exits (the GitHub Actions
+ * job then hangs until it times out).
+ */
+async function closeFirebase() {
+  const app = adminApp;
+  adminApp = null;
+  firestoreDb = null;
+  initAttempted = false;
+  if (!app) return;
+  try {
+    await app.delete();
+  } catch (err) {
+    logger.warn("Failed to close Firebase Admin cleanly", { error: err.message });
+  }
+}
+
+module.exports = { writeToFirestore, getFirestore, getAdminApp, closeFirebase };

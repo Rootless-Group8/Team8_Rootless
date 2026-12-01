@@ -28,6 +28,9 @@ on:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    # A normal run takes about 2 minutes. This stops a stuck run from
+    # sitting on GitHub's 6-hour default and using up Actions minutes.
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: backend/scraper
