@@ -15,6 +15,7 @@
 const cron = require("node-cron");
 const { runScrape, writeResults } = require("./scraper");
 const { logger } = require("./logger");
+const { closeFirebase } = require("./firestoreWriter");
 
 function parseArgs(argv) {
   const args = { pairs: [], schedule: null };
@@ -65,8 +66,18 @@ async function main() {
     cron.schedule(args.schedule, job);
     await job(); // also run once immediately
   } else {
-    await job();
+    // One-off run (what GitHub Actions does): close the Firebase
+    // connection afterwards so the process can exit. Scheduled mode keeps
+    // running on purpose, so it leaves the connection open for the next run.
+    try {
+      await job();
+    } finally {
+      await closeFirebase();
+    }
   }
 }
 
-main();
+main().catch((err) => {
+  logger.error("Scrape run failed", { error: err.message });
+  process.exitCode = 1;
+});
