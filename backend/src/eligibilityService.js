@@ -1,3 +1,5 @@
+const { getEntryRule } = require('./entryRule');
+
 const PURPOSE_TO_CATEGORY = {
   tourism: 'tourist_visitor',
   study: 'student',
@@ -47,8 +49,7 @@ async function getEligibleVisas(db, passport, destination, purpose) {
     return { status: 'no_match', message: 'No visa types match that purpose.', visas: [] };
   }
 
-  const ruleSnap = await db.ref(`visaRequirements/${pass}/${dest}`).once('value');
-  const entryRule = ruleSnap.val() || null;
+  const entryRule = await getEntryRule(db, pass, dest);
 
   return { status: 'ok', passport: pass, destination: dest, entryRule, visas };
 }

@@ -6,6 +6,8 @@
 // user to confirm and never count toward the score in either direction.
 
 // Accepts both the v1 query values and the profile's relocationGoal values.
+const { getEntryRule } = require('./entryRule');
+
 const PURPOSE_TO_CATEGORY = {
   tourism: 'tourist_visitor',
   tourist_visit: 'tourist_visitor',
@@ -193,8 +195,8 @@ async function getRankedVisas(db, input = {}, { now = new Date() } = {}) {
     };
   }
 
-  const ruleSnap = await db.ref(`visaRequirements/${citizenship}/${destination}`).once('value');
-  return { ...base, status: 'ok', entryRule: ruleSnap.val() || null, results };
+  const entryRule = await getEntryRule(db, citizenship, destination);
+  return { ...base, status: 'ok', entryRule, results };
 }
 
 module.exports = { getRankedVisas, PURPOSE_TO_CATEGORY };

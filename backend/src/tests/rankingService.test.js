@@ -12,7 +12,14 @@ describe('getRankedVisas', () => {
       expect(res.status).toBe('ok');
       expect(res.citizenship).toBe('IN');
       expect(res.destination).toBe('GB');
-      expect(res.entryRule).toEqual({ requirement: 'visa_required' });
+      expect(res.entryRule).toEqual({
+        requirementType: 'visa_required',
+        maxStayDays: null,
+        maxStayRaw: 'N/A',
+        notes: 'Apply online before travel.',
+        sourceUrl: null,
+        lastVerifiedAt: 1789611086781,
+      });
       expect(res.results.map((r) => r.id)).toEqual(['standard_visitor_visa']);
 
       const [visa] = res.results;
