@@ -3,6 +3,28 @@ import { auth } from "../firebase/config";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 /**
+ * Thrown by apiFetch() for any non-2xx response from the backend. A real
+ * subclass of Error (not just a plain Error with extra properties tacked
+ * on) so it works with instanceof checks, try/catch, and Jest/Vitest's
+ * rejects.toThrow() exactly like any other error, while still carrying the
+ * structured fields a caller needs to handle a specific failure — see
+ * useDocumentAlerts.js, which checks `status` to show a more specific
+ * message for an expired session than for any other failure. Mirrors the
+ * backend's ChecklistError/NotificationError/DocumentError pattern
+ * (backend/src/services/*Error.js), so the frontend and backend share one
+ * "typed error extends Error" convention end to end.
+ */
+export class ApiError extends Error {
+  constructor(message, { status, code, details } = {}) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
+}
+
+/**
  * Calls the Express backend (backend/src) with the current user's Firebase
  * ID token attached as `Authorization: Bearer <token>` — the exact format
  * backend/src/middleware/authMiddleware.js expects.
@@ -56,11 +78,11 @@ export async function apiFetch(path, options = {}) {
 
   if (!response.ok) {
     const message = data?.message || `Request failed with status ${response.status}.`;
-    const error = new Error(message);
-    error.status = response.status;
-    error.code = data?.error;
-    error.details = data?.details || data?.fields;
-    throw error;
+    throw new ApiError(message, {
+      status: response.status,
+      code: data?.error,
+      details: data?.details || data?.fields,
+    });
   }
 
   return data;
