@@ -154,56 +154,40 @@ h1 {
   margin: 0 0 var(--ui-space-5);
 }
 
-.hero-search {
-  display: flex;
+.hero-cta {
+  display: inline-flex;
   align-items: center;
   gap: var(--ui-space-2);
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--ui-radius-pill);
-  padding: var(--ui-space-2) var(--ui-space-2) var(--ui-space-2) var(--ui-space-5);
-  max-width: 420px;
+  padding: var(--ui-space-3) var(--ui-space-5);
   margin-bottom: var(--ui-space-5);
+  font-weight: var(--ui-font-weight-bold);
+  color: var(--ui-color-text);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-/* Accessibility fix: the input's own `outline: none` below removed the
-   only focus indicator this field had, with no replacement anywhere —
-   a keyboard user tabbing here previously saw zero visual change on
-   focus (WCAG 2.4.7). :focus-within highlights the whole pill instead
-   of the input alone, since the input has no border of its own for an
-   inner outline to attach to meaningfully. */
-.hero-search:focus-within {
+.hero-cta:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Same focus-ring treatment the old .hero-search pill had, since this
+   replaces it as the hero's one interactive element (WCAG 2.4.7). */
+.hero-cta:focus-visible {
   box-shadow: var(--ui-focus-ring);
   border-color: var(--ui-color-border-focus);
 }
 
-.hero-search input {
-  border: none;
-  outline: none;
-  flex: 1;
-  font-family: var(--ui-font-family);
-  font-size: var(--ui-font-size-base);
-  background: transparent;
-  color: var(--ui-color-text);
+.hero-cta span {
+  transition: transform 0.15s ease;
 }
 
-.hero-search input::placeholder {
-  color: var(--ui-color-text-muted);
-}
-
-.hero-search button {
-  background: var(--ui-color-primary);
-  color: var(--ui-color-primary-text-on);
-  border: none;
-  border-radius: var(--ui-radius-pill);
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
+.hero-cta:hover span {
+  transform: translateX(3px);
 }
 
 .hero-quicklinks {
