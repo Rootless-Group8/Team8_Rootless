@@ -1,0 +1,124 @@
+name: Frontend CI/CD
+
+# Every push and pull request lints, tests, and does a production build of
+# the frontend. A push to main (i.e. a merged pull request) that passes all
+# three is then deployed to Render. See frontend/DEPLOYMENT.md.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    # A PR from a branch in this repo is already tested by its push event, so
+    # only run on pull_request for PRs from forks. Every push is still tested.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # A newer push to the same branch makes the older test run pointless.
+    concurrency:
+      group: frontend-test-${{ github.ref }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Vitest
+        # apiClient.js reads import.meta.env.VITE_API_BASE_URL once into a
+        # module-level constant at import time, so it needs a value here
+        # the same way the build step below does -- every contributor's
+        # local .env already provides one, which is why this was never
+        # caught locally.
+        run: npm test
+        env:
+          VITE_API_BASE_URL: https://team8-rootless.onrender.com
+
+      - name: Production build
+        # Catches anything that only breaks under `vite build` (not `vite
+        # dev`), and confirms the build Render will run actually succeeds,
+        # before any deploy is triggered.
+        run: npm run build
+        env:
+          VITE_API_BASE_URL: https://team8-rootless.onrender.com
+
+  deploy:
+    name: Deploy to production
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Never run two production deploys at once, and never cancel one midway.
+    concurrency:
+      group: frontend-production-deploy
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: ${{ vars.FRONTEND_URL }}
+
+    steps:
+      - name: Verify deploy configuration is present
+        env:
+          FRONTEND_RENDER_DEPLOY_HOOK_URL: ${{ secrets.FRONTEND_RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "${FRONTEND_RENDER_DEPLOY_HOOK_URL}" ]; then
+            echo "::error::FRONTEND_RENDER_DEPLOY_HOOK_URL is not set for the 'production' environment."
+            exit 1
+          fi
+
+      - name: Trigger Render deploy of this commit
+        env:
+          FRONTEND_RENDER_DEPLOY_HOOK_URL: ${{ secrets.FRONTEND_RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          # Pinning ref to this commit means we deploy exactly what was tested.
+          code="$(curl -sS -o /tmp/deploy-response.json -w '%{http_code}' \
+            -X POST "${FRONTEND_RENDER_DEPLOY_HOOK_URL}&ref=${GITHUB_SHA}")"
+          case "$code" in
+            200) echo "Render accepted the deploy." ;;
+            202) echo "Another deploy is running; Render queued this one." ;;
+            *)   echo "::error::Render deploy hook returned HTTP ${code}."; cat /tmp/deploy-response.json; exit 1 ;;
+          esac
+
+      - name: Wait for the build to go live
+        env:
+          FRONTEND_URL: ${{ vars.FRONTEND_URL }}
+        run: |
+          # Static sites have no /health endpoint of their own, so this just
+          # confirms the site is reachable again after the deploy — not that
+          # this exact commit is live. Check the Render dashboard if you need
+          # to confirm which build is serving.
+          if [ -z "${FRONTEND_URL:-}" ]; then
+            echo "FRONTEND_URL is not set; skipping the reachability check."
+            exit 0
+          fi
+          for i in $(seq 1 20); do
+            code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "${FRONTEND_URL}" || echo 000)"
+            if [ "$code" = "200" ]; then
+              echo "${FRONTEND_URL} is responding (HTTP 200)."
+              exit 0
+            fi
+            echo "Attempt ${i}: HTTP ${code}, retrying in 15s..."
+            sleep 15
+          done
+          echo "::error::${FRONTEND_URL} did not return HTTP 200 within the wait window."
+          exit 1

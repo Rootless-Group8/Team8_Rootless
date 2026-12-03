@@ -1,0 +1,37 @@
+# Render Blueprint for the frontend static site. Create it once in Render
+# via New > Blueprint, pointing at this repo — Render reads this file and
+# provisions the service below. See frontend/DEPLOYMENT.md for the full
+# one-time setup (this file alone does not wire up auto-deploy from GitHub
+# Actions; that part still needs the deploy hook + GitHub secret described
+# there).
+#
+# The backend's Render web service was created manually (see
+# backend/DEPLOYMENT.md) and isn't declared here, so applying this
+# blueprint only ever touches the frontend static site.
+
+services:
+  - type: web
+    name: team8-rootless-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # GitHub Actions deploys after frontend.yml's tests pass, same pattern
+    # as the backend service — so Render itself should not also deploy on
+    # every push.
+    autoDeploy: false
+    envVars:
+      # Public backend URL — not a secret, safe to commit. Update this if
+      # the backend service is ever renamed or moved.
+      - key: VITE_API_BASE_URL
+        value: https://team8-rootless.onrender.com
+    routes:
+      # React Router handles app routes client-side (/dashboard,
+      # /visa-explorer, etc.). Without this rewrite, a direct link or a
+      # page refresh on any route but / would 404, since there's no
+      # actual /dashboard file on disk — Render would just serve its own
+      # "not found" page instead of index.html, and React Router would
+      # never get the chance to render that route.
+      - type: rewrite
+        source: /*
+        destination: /index.html

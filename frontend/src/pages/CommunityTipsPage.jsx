@@ -57,11 +57,9 @@ export default function CommunityTipsPage() {
   const [formDetails, setFormDetails] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    loadTips();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters.destinationCountry, filters.city, filters.topic]);
-
+  // Declared before the effect below that calls it: a function declaration
+  // is hoisted, so this worked at runtime either way, but the lint rule
+  // wants the call site to come after the declaration it depends on.
   async function loadTips() {
     setLoading(true);
     setLoadError("");
@@ -79,6 +77,15 @@ export default function CommunityTipsPage() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    // One data load tied to the filter dependencies changing below, not a
+    // cascading-render pattern -- same justification as the equivalent
+    // effect in dashboard/useDocumentAlerts.js.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadTips();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.destinationCountry, filters.city, filters.topic]);
 
   function openCreateForm() {
     setEditingId(null);
