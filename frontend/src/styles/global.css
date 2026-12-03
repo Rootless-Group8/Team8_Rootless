@@ -702,9 +702,15 @@ button:disabled {
   gap: var(--ui-space-1);
 }
 
-.comparison-slot-input-row select {
+/* Targets .ui-field (the Select component's own wrapper), not `select`
+   directly -- the <select> itself isn't a direct child of this flex
+   row, so `flex`/`min-width` on it had no effect on layout and the
+   field sized to its native (unshrunk) content width instead, spilling
+   out of its grid column and overlapping the next one. */
+.comparison-slot-input-row .ui-field {
   flex: 1;
   min-width: 0;
+  margin-bottom: 0;
 }
 
 .comparison-slot-clear {
@@ -802,5 +808,29 @@ button:disabled {
   .comparison-slot-pickers,
   .comparison-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  /* .nav-bar was a single no-wrap flex row (brand + up to 4 links + auth
+     links), so on a phone-width screen it overflowed horizontally
+     instead of fitting. Wrapping it, centering, and tightening the
+     gaps/padding lets it break into a second line instead. */
+  .nav-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    /* .nav-bar relied on justify-content: space-between to put air
+       between its 3 children, which stops doing anything once they fit
+       on one line together -- give it a real gap so logged-out (2
+       groups, often fits on one line) doesn't run together with no
+       spacing, while logged-in (4 links, usually wraps) still looks
+       right. */
+    gap: var(--ui-space-2) var(--ui-space-4);
+    padding: var(--ui-space-3) var(--ui-space-4);
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--ui-space-3);
   }
 }
