@@ -142,8 +142,8 @@ Visa, cost-of-living, and relocation-guide data already lives in the shared dev 
 
 ## Deployment
 
-- **Backend** deploys to Render automatically from `main` via GitHub Actions (`.github/workflows/backend.yml`): tests run on every push, a passing push to `main` deploys, a health check confirms the new version is up, and a failed health check triggers `.github/workflows/backend-rollback.yml` to roll back automatically.
-- **Frontend** is a static Vite build, deployed separately.
+- **Backend** deploys to Render automatically from `main` via GitHub Actions (`.github/workflows/backend.yml`): tests run on every push, a passing push to `main` deploys, a health check confirms the new version is up, and a failed health check triggers `.github/workflows/backend-rollback.yml` to roll back automatically. Live at `https://team8-rootless.onrender.com`.
+- **Frontend** is a Render static site, deployed the same way via GitHub Actions (`.github/workflows/frontend.yml`): lint + Vitest + a production build run on every push, and a passing push to `main` triggers the Render deploy. The static site itself (build command, publish directory, the SPA rewrite rule React Router needs) is defined in `render.yaml`. See `frontend/DEPLOYMENT.md` for one-time setup.
 
 ## Team
 
