@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase/config";
 import { getAuthErrorMessage } from "./authErrors";
+import { useAuth } from "./useAuth";
 import TextInput from "../components/TextInput";
 import Button from "../components/Button";
 
@@ -21,6 +22,7 @@ export default function RegistrationPage() {
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
 
   function updateField(name, value) {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -90,6 +92,13 @@ export default function RegistrationPage() {
       setSubmitting(false);
     }
   }
+
+  // A signed-in user who lands here directly -- a bookmark, a stale
+  // link, the "Get started" CTA before its own auth check resolves on a
+  // slow connection -- should bounce to their dashboard instead of
+  // seeing a signup form for an account they already have.
+  if (loading) return <p className="loading-message">Loading...</p>;
+  if (user) return <Navigate to="/dashboard" replace />;
 
   return (
     <div className="registration-page">
