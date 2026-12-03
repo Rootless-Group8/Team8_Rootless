@@ -164,6 +164,10 @@ h1 {
   border-radius: var(--ui-radius-pill);
   padding: var(--ui-space-3) var(--ui-space-5);
   margin-bottom: var(--ui-space-5);
+  /* Declared explicitly, matching button/.button-link/.banner-cta,
+     instead of leaning on inheritance from body alone. */
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-size-base);
   font-weight: var(--ui-font-weight-bold);
   color: var(--ui-color-text);
   text-decoration: none;
