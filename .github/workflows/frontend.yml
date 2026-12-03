@@ -45,7 +45,14 @@ jobs:
         run: npm run lint
 
       - name: Run Vitest
+        # apiClient.js reads import.meta.env.VITE_API_BASE_URL once into a
+        # module-level constant at import time, so it needs a value here
+        # the same way the build step below does -- every contributor's
+        # local .env already provides one, which is why this was never
+        # caught locally.
         run: npm test
+        env:
+          VITE_API_BASE_URL: https://team8-rootless.onrender.com
 
       - name: Production build
         # Catches anything that only breaks under `vite build` (not `vite

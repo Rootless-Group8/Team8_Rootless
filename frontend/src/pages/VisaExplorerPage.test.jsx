@@ -15,11 +15,22 @@ vi.mock("firebase/database", () => ({
 
 vi.mock("../lib/apiClient", () => ({ apiFetch: vi.fn() }));
 
+// Includes every code in visaScope.js's STUDENT_DESTINATIONS (the 10
+// seeded student-visa countries) so the student-destination tests get a
+// real name instead of toCountryOptions()'s bare-code fallback, plus a
+// couple of non-seeded countries (FR, IN) to exercise tourist-only paths.
 const COUNTRIES = {
   US: { name: "United States" },
   CA: { name: "Canada" },
   JP: { name: "Japan" },
   GB: { name: "United Kingdom" },
+  AU: { name: "Australia" },
+  DE: { name: "Germany" },
+  ES: { name: "Spain" },
+  MX: { name: "Mexico" },
+  NL: { name: "Netherlands" },
+  NZ: { name: "New Zealand" },
+  PT: { name: "Portugal" },
   FR: { name: "France" },
   IN: { name: "India" },
 };
@@ -135,8 +146,20 @@ describe("VisaExplorerPage", () => {
 
     await user.selectOptions(screen.getByLabelText("Passport country"), "US");
     const destination = screen.getByLabelText("Where you'll study");
-    // GB and JP are seeded; FR and IN exist as countries but have no student data.
-    expect(optionLabels(destination)).toEqual(["Canada", "Japan", "United Kingdom"]);
+    // All 10 of STUDENT_DESTINATIONS (visaScope.js), sorted by name, minus
+    // the chosen nationality (US, which isn't one of the 10 anyway).
+    expect(optionLabels(destination)).toEqual([
+      "Australia",
+      "Canada",
+      "Germany",
+      "Japan",
+      "Mexico",
+      "Netherlands",
+      "New Zealand",
+      "Portugal",
+      "Spain",
+      "United Kingdom",
+    ]);
 
     await user.selectOptions(destination, "JP");
     await user.type(screen.getByLabelText("Planned arrival date (optional)"), arrival);
