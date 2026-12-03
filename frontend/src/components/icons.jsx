@@ -31,10 +31,14 @@ export function PassportIcon() {
 }
 
 export function PlaneIcon() {
+  // Paper-plane silhouette + fold crease. The previous path pushed a point
+  // to y=29 while the viewBox above is only 0 0 24 24, so the tail got
+  // clipped off outside its own canvas — every other icon in this file
+  // stays inside 0-24 on both axes; this one needs to as well.
   return (
     <svg {...common}>
-      <path d="M2 16l20-7-7 20-3-8-8-3z" />
-      <path d="M15 9l-4 4" />
+      <path d="M22 2 15 22 11 13 2 9 Z" />
+      <path d="M22 2L11 13" />
     </svg>
   );
 }
