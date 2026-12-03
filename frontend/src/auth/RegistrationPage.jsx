@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase/config";
@@ -19,7 +20,7 @@ export default function RegistrationPage() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
 
   function updateField(name, value) {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -51,7 +52,6 @@ export default function RegistrationPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
-    setSuccess(false);
 
     const validationErrors = validate();
     setErrors(validationErrors);
@@ -81,8 +81,9 @@ export default function RegistrationPage() {
         createdAt: serverTimestamp(),
       });
 
-      setSuccess(true);
-      setForm({ fullName: "", email: "", password: "", confirmPassword: "" });
+      // createUserWithEmailAndPassword also signs the new user in, so
+      // send them straight to the dashboard (same place login goes).
+      navigate("/dashboard");
     } catch (err) {
       setServerError(getAuthErrorMessage(err, "register"));
     } finally {
@@ -93,12 +94,6 @@ export default function RegistrationPage() {
   return (
     <div className="registration-page">
       <h1>Create your account</h1>
-
-      {success && (
-        <p role="status" className="success-message">
-          Account created! You can now log in.
-        </p>
-      )}
 
       {serverError && (
         <p role="alert" className="error-message">
