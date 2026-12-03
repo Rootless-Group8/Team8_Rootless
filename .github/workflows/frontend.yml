@@ -95,6 +95,7 @@ jobs:
             -X POST "${FRONTEND_RENDER_DEPLOY_HOOK_URL}&ref=${GITHUB_SHA}")"
           case "$code" in
             200) echo "Render accepted the deploy." ;;
+            201) echo "Render accepted the deploy (blueprint sync started)." ;;
             202) echo "Another deploy is running; Render queued this one." ;;
             *)   echo "::error::Render deploy hook returned HTTP ${code}."; cat /tmp/deploy-response.json; exit 1 ;;
           esac

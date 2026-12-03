@@ -26,7 +26,11 @@ a failed build does not take the live site down.
 point it at this repo. Render reads `render.yaml` at the repo root and
 provisions the `team8-rootless-frontend` static site with the right root
 directory, build command, publish directory, SPA rewrite rule, and
-`VITE_API_BASE_URL` already set.
+`VITE_API_BASE_URL` already set. Render will also prompt you, once, for
+values for the seven `VITE_FIREBASE_*` variables listed below (`render.yaml`
+declares them as `sync: false` since they're per-project and shouldn't be
+committed) — **don't skip these**, the app renders a blank page without
+them, since `firebase/config.js` is imported by nearly every page.
 
 **Option B — manually,** if you'd rather not use the blueprint, create a new
 Static Site with these settings:
@@ -39,11 +43,24 @@ Static Site with these settings:
 | Auto-Deploy | **Off** (GitHub Actions deploys after the tests pass, same as the backend) |
 | Redirect/Rewrite Rule | Source `/*` → Destination `/index.html`, type **Rewrite** (required — without this, refreshing any page but `/`, like `/dashboard` or `/visa-explorer`, 404s instead of loading the app) |
 
-Environment variable (Render > Environment):
+Environment variables (Render > Environment) — same values as your local
+`frontend/.env`, from Firebase Console > Project Settings:
 
 | Name | Value |
 | --- | --- |
 | `VITE_API_BASE_URL` | `https://team8-rootless.onrender.com` |
+| `VITE_FIREBASE_API_KEY` | from Firebase Console |
+| `VITE_FIREBASE_AUTH_DOMAIN` | from Firebase Console |
+| `VITE_FIREBASE_PROJECT_ID` | from Firebase Console |
+| `VITE_FIREBASE_STORAGE_BUCKET` | from Firebase Console |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | from Firebase Console |
+| `VITE_FIREBASE_APP_ID` | from Firebase Console |
+| `VITE_FIREBASE_DATABASE_URL` | from Firebase Console |
+
+Missing any of the `VITE_FIREBASE_*` values (blueprint or manual) produces
+the same symptom: the site loads but the page is blank, because Firebase
+fails to initialize before React ever renders. If that happens, check these
+first before anything else.
 
 Either way, confirm `Auto-Deploy` ends up **Off** — GitHub Actions is what
 triggers deploys here, the same split responsibility as the backend.
