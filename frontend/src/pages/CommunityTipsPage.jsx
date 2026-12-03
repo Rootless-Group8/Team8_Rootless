@@ -79,6 +79,10 @@ export default function CommunityTipsPage() {
   }
 
   useEffect(() => {
+    // One data load tied to the filter dependencies changing below, not a
+    // cascading-render pattern -- same justification as the equivalent
+    // effect in dashboard/useDocumentAlerts.js.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadTips();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.destinationCountry, filters.city, filters.topic]);
