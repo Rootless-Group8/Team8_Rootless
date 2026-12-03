@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PassportIcon, PlaneIcon, VisaIcon, MapIcon, SearchIcon } from "../components/icons";
+import { PassportIcon, PlaneIcon, VisaIcon, MapIcon } from "../components/icons";
 
 // Northern-lights hero background: soft blurred aurora bands over a dark
 // night sky, a scatter of stars, and a two-layer mountain silhouette
@@ -107,12 +107,9 @@ export default function HomePage() {
             rootless makes it simple.
           </p>
 
-          <form className="hero-search" onSubmit={(e) => e.preventDefault()} role="search">
-            <input type="text" placeholder="Where do you want to go?" aria-label="Search destination" />
-            <button type="submit" aria-label="Search">
-              <SearchIcon />
-            </button>
-          </form>
+          <Link to="/register" className="hero-cta">
+            Get started with Rootless <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="hero-quicklinks">
             {quicklinks.map((q) => (
