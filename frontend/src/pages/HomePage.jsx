@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { PassportIcon, PlaneIcon, VisaIcon, MapIcon } from "../components/icons";
+import { useAuth } from "../auth/useAuth";
 
 // Northern-lights hero background: soft blurred aurora bands over a dark
 // night sky, a scatter of stars, and a two-layer mountain silhouette
@@ -91,6 +92,14 @@ const helps = [
 ];
 
 export default function HomePage() {
+  const { user, loading } = useAuth();
+
+  // Same loading/redirect pattern as ProtectedRoute: wait for the auth
+  // check before deciding, so a signed-in user doesn't flash the
+  // logged-out landing page before bouncing to their dashboard.
+  if (loading) return <p className="loading-message">Loading...</p>;
+  if (user) return <Navigate to="/dashboard" replace />;
+
   return (
     <>
       <section className="hero">
